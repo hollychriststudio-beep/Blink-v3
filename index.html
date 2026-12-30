@@ -25,14 +25,17 @@ fermer:'<path d="M5 5l14 14M19 5L5 19"/>',
 menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
 points:'<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>',
 crayon:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/>',
-favori:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+favori:'<path d="M6 3h12v18l-6-4-6 4z"/>'
+};
+</script><script>
+Object.assign(CHEMINS,{
 interdit:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>',
 alerte:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/>',
 poubelle:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
 coin:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/>',
 lecture:'<path d="M7 4.5v15l13-7.5z"/>',
-pause:'<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>',
 video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v14M17 5v14"/>',
+grille:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
 oeil:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
 cloche:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
 direct:'<circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.5 10.5 0 0 0 0 14.4M19.2 4.8a10.5 10.5 0 0 1 0 14.4"/>',
@@ -41,92 +44,123 @@ retour:'<path d="m14.5 5-7 7 7 7"/>',
 envoyer:'<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/>',
 epingle:'<path d="M9 4h6l-1 7 3 3H7l3-3z"/><path d="M12 14v7"/>',
 telecharger:'<path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/>',
-lien:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/>'
-};
+lien:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7L12.5 18.5"/>',
+couronne:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6z"/>',
+etoile:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7l-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/>',
+texte:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'
+});
 function icone(nom,taille){
  taille=taille||26;
  return '<svg width="'+taille+'" height="'+taille+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+CHEMINS[nom]+'</svg>';
 }
-</script>
-<style>
+</script><style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--violet:#7c3aed;--rose:#ff2e63;--carte:#161616;--gris:#a8a8a8;--ligne:#262626}
-body{background:#000;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+:root{--violet:#7c3aed;--rose:#ff2e63;--cyan:#25f4ee;--gris:#a8a8a8;--ligne:#262626;--degrade:linear-gradient(90deg,#7c3aed,#ff2e63)}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
 body.clair{background:#f4f4f6;color:#111}
 body.clair .screen{background:#f4f4f6;color:#111}
-body.clair #nav{background:#fff;border-top-color:#ddd}
+body.clair #nav{background:#fff;color:#111;border-top-color:#ddd}
 body.clair .nav-btn{color:#555}
 body.clair .nav-btn.actif{color:#111}
 body.clair .barre-recherche,body.clair .chip,body.clair .btn.gris{background:#e7e7ea;color:#111}
 body.clair .chip.actif{background:#111;color:#fff}
-body.clair .menu-ligne{border-bottom-color:#ddd;color:#111}
 body.clair .feuille{background:#fff;color:#111}
 body.clair .champ{background:#fff;color:#111}
 body.clair .coins{background:#fff}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,textarea{font-family:inherit;color:inherit}
+input,textarea,select{font-family:inherit;color:inherit}
 #app{position:fixed;inset:0;max-width:500px;margin:auto;background:#000;overflow:hidden}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;background:#000}
 .screen.active{display:flex}
 .scroll{flex:1;overflow-y:auto;padding-bottom:82px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
+</style><style>
+.avatar-lettre{display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ff2e63);color:#fff;font-weight:800;flex:0 0 auto;overflow:hidden}
+.avatar-lettre img{width:100%;height:100%;object-fit:cover;display:block}
+.badge-verifie{display:inline-flex;vertical-align:-3px;margin-left:5px;width:17px;height:17px;border-radius:50%;background:#20d5ec;color:#fff;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+.badge-fondateur{display:inline-flex;vertical-align:-3px;margin-left:5px;width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#facc15);color:#7c2d12;align-items:center;justify-content:center}
+.etiquette-fondateur{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#f59e0b,#facc15);color:#451a03;font-size:11px;font-weight:900;border-radius:14px;padding:4px 10px;margin-top:7px}
+.hashtag{color:var(--cyan);font-weight:700}
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
 .video-item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden;color:#fff}
 .video-item video{width:100%;height:100%;object-fit:cover;display:block}
+.texte-sur-video{position:absolute;left:0;right:0;top:34%;z-index:3;text-align:center;font-size:30px;font-weight:900;text-shadow:0 2px 14px #000;padding:0 34px;pointer-events:none;word-break:break-word}
+.sticker-sur-video{position:absolute;right:22%;top:22%;z-index:3;font-size:64px;pointer-events:none;filter:drop-shadow(0 3px 10px #000)}
 .chargement{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .chargement span{width:42px;height:42px;border:3px solid #ffffff33;border-top-color:#fff;border-radius:50%;animation:tourne .8s linear infinite}
 @keyframes tourne{to{transform:rotate(360deg)}}
-.pause-icone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .15s;color:#fff;filter:drop-shadow(0 2px 14px #000)}
+.pause-icone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .15s;color:#fff;filter:drop-shadow(0 2px 14px #000);z-index:4}
 .pause-icone.visible{opacity:.95}
 .top-feed{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:22px;padding:16px;background:linear-gradient(#000a,transparent);color:#fff}
 .top-feed .logo{position:absolute;left:14px;font-size:21px;font-weight:900;font-style:italic}
 .top-feed .logo b{color:var(--violet)}
+.top-feed .logo::after{content:'';display:block;height:3px;border-radius:3px;margin-top:2px;background:var(--degrade)}
 .onglet{font-size:16px;font-weight:600;color:#ffffffb3;padding-bottom:4px}
-.onglet.actif{color:#fff;border-bottom:3px solid #fff}
-.top-feed .recherche{position:absolute;right:14px}
+.onglet.actif{color:#fff;border-bottom:3px solid var(--rose)}
+.top-feed .recherche{position:absolute;right:14px;color:#fff}
 .infos-video{position:absolute;left:12px;right:84px;bottom:18px;z-index:4;text-shadow:0 1px 6px #000}
 .infos-video .pseudo{font-size:17px;font-weight:800;margin-bottom:6px}
 .infos-video .desc{font-size:14px;line-height:1.35;margin-bottom:8px}
-.son-ligne{display:flex;align-items:center;gap:7px;font-size:13px;overflow:hidden;white-space:nowrap;max-width:100%}
+.son-ligne{display:flex;align-items:center;gap:7px;font-size:13px;overflow:hidden;white-space:nowrap;max-width:100%;color:#fff}
 .son-texte{display:inline-block;animation:defile 9s linear infinite}
 @keyframes defile{to{transform:translateX(-55%)}}
 .actions{position:absolute;right:9px;bottom:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:18px}
-.action{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;text-shadow:0 1px 5px #000}
+.action{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;text-shadow:0 1px 5px #000;color:#fff}
 .action.aime{color:var(--rose)}
 .action.aime svg path{fill:var(--rose)}
 .avatar-action{position:relative;margin-bottom:5px}
-.avatar-action img{width:46px;height:46px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:var(--violet);display:block}
-.avatar-action .plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:19px;height:19px;border-radius:50%;background:var(--rose);font-size:15px;font-weight:900;line-height:19px;text-align:center}
-.disque{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#7c3aed 0 30%,#111 32% 100%);border:7px solid #1c1c1c;animation:tourne 4s linear infinite}
+.avatar-action .avatar-lettre{width:46px;height:46px;font-size:19px;border:2px solid #fff}
+.avatar-action .plus{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:19px;height:19px;border-radius:50%;background:var(--rose);color:#fff;font-size:15px;font-weight:900;line-height:19px;text-align:center}
+.disque{width:42px;height:42px;border-radius:50%;border:8px solid #1c1c1c;animation:tourne 4s linear infinite;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;overflow:hidden;background:linear-gradient(135deg,#7c3aed,#ff2e63)}
+.disque img{width:100%;height:100%;object-fit:cover}
 .progres{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffffff2e;z-index:6}
 .progres i{display:block;height:100%;width:0;background:var(--rose)}
 #nav{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:20;background:#000;border-top:1px solid #1c1c1c;display:flex;align-items:center;justify-content:space-around;padding-bottom:4px;color:#fff}
-.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#cfcfcf;min-width:56px}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#cfcfcf;min-width:56px;position:relative}
 .nav-btn.actif{color:#fff;font-weight:800}
-.nav-btn.actif .tourne-icone{animation:tourne 5s linear infinite}
+.badge-nav{position:absolute;top:-4px;right:4px;background:var(--rose);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.nav-avatar{width:25px;height:25px;font-size:12px;border:2px solid #fff}
 .creer{width:46px;height:32px;border-radius:9px;background:linear-gradient(90deg,#25f4ee 0 18%,#fff 18% 82%,var(--rose) 82%);color:#000;display:flex;align-items:center;justify-content:center}
 #nav.cache{display:none}
+</style><style>
 .entete{display:flex;align-items:center;gap:10px;padding:15px 14px 10px}
 .entete h1{font-size:20px;flex:1}
 .retour{padding:3px}
 .btn{background:var(--violet);color:#fff;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700}
+.btn.degrade{background:var(--degrade)}
 .btn.gris{background:#262626;color:#fff}
 .btn.rose{background:var(--rose)}
+.btn.or{background:linear-gradient(90deg,#f59e0b,#facc15);color:#451a03}
 .btn:disabled{opacity:.35}
 .btn-petit{padding:8px 13px;font-size:13px;border-radius:8px}
-.barre-recherche{margin:4px 14px 14px;background:#1c1c1c;border-radius:10px;display:flex;align-items:center;gap:9px;padding:10px 13px}
+.barre-recherche{margin:4px 14px 14px;background:#1c1c1c;border-radius:12px;display:flex;align-items:center;gap:9px;padding:11px 13px}
 .barre-recherche input{flex:1;background:none;border:none;outline:none;font-size:15px}
 .chips{display:flex;gap:8px;padding:0 14px 14px;overflow-x:auto;scrollbar-width:none}
 .chip{background:#1c1c1c;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .chip.actif{background:#fff;color:#000}
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.tuile{position:relative;aspect-ratio:3/4;background:#1a1a1a;overflow:hidden;color:#fff}
+.tuile{position:relative;aspect-ratio:3/4;background:#1a1a1a;overflow:hidden;color:#fff;padding:0}
 .tuile video{width:100%;height:100%;object-fit:cover;display:block}
 .tuile .vues{position:absolute;left:6px;bottom:6px;font-size:12px;font-weight:700;text-shadow:0 1px 4px #000;display:flex;align-items:center;gap:4px}
+.tuile .tendance{position:absolute;top:6px;left:6px;background:var(--rose);color:#fff;font-size:10px;font-weight:800;border-radius:5px;padding:3px 6px}
 .section-titre{font-size:16px;font-weight:800;padding:14px 14px 10px}
+.vide{text-align:center;color:var(--gris);padding:42px 24px;font-size:14px;line-height:1.55}
+.carre{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.menu-ligne{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 2px;font-size:15px;border-bottom:1px solid #222}
+.menu-ligne .texte-ligne{flex:1}
+.menu-ligne .sous{display:block;font-size:11px;color:var(--gris);margin-top:1px}
+.menu-ligne .fleche{margin-left:auto;color:var(--gris);font-size:19px}
+.interrupteur{margin-left:auto;width:48px;height:28px;border-radius:20px;background:#333;position:relative;flex:0 0 auto}
+.interrupteur i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.interrupteur.on{background:var(--violet)}
+.interrupteur.on i{left:23px}
+.champ{width:100%;background:#1c1c1c;border:1px solid var(--ligne);border-radius:10px;padding:12px;font-size:14px;outline:none;margin-bottom:10px;color:#fff}
+label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:13px 0 7px}
+.formulaire{padding:8px 20px}
 .profil-haut{text-align:center;padding:8px 18px 0}
-.profil-haut .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--violet);border:3px solid #222}
+.anneau-avatar{width:104px;height:104px;margin:auto;border-radius:50%;padding:3px;background:linear-gradient(135deg,#7c3aed,#ff2e63)}
+.anneau-avatar .avatar-lettre{width:100%;height:100%;font-size:42px;border:3px solid #000}
 .profil-haut .nom{font-size:19px;font-weight:800;margin-top:9px}
 .profil-haut .bio{font-size:13px;opacity:.85;margin-top:5px;line-height:1.45;white-space:pre-line}
 .stats{display:flex;justify-content:center;gap:34px;margin:17px 0}
@@ -135,14 +169,17 @@ input,textarea{font-family:inherit;color:inherit}
 .stat span{font-size:12px;color:var(--gris)}
 .profil-btns{display:flex;gap:8px;justify-content:center}
 .profil-btns .btn{flex:1;max-width:165px;padding:10px 8px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px}
-.coins{margin:14px auto 0;max-width:330px;background:var(--carte);border:1px solid var(--ligne);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:9px;font-size:14px;text-align:left;width:100%}
+.coins{margin:14px auto 0;max-width:340px;background:#161616;border:1px solid var(--ligne);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:10px;font-size:14px;text-align:left;width:100%}
+.coins .sous{display:block;font-size:11px;color:var(--gris)}
 .coins b{margin-left:auto;white-space:nowrap}
+.piece-or{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 65%,#b45309);display:flex;align-items:center;justify-content:center;color:#451a03;flex:0 0 auto}
 .onglets-profil{display:flex;border-bottom:1px solid var(--ligne);margin-top:16px}
-.onglets-profil button{flex:1;padding:11px 2px;font-size:13px;font-weight:600;color:var(--gris);border-bottom:2px solid transparent}
+.onglets-profil button{flex:1;padding:11px 2px;font-size:13px;font-weight:600;color:var(--gris);border-bottom:2px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px}
 .onglets-profil button.actif{color:inherit;border-bottom-color:var(--rose)}
-.vide{text-align:center;color:var(--gris);padding:42px 24px;font-size:14px;line-height:1.55}
+#screen-parametres .entete{background:linear-gradient(135deg,#2a0a4a,#7c3aed 60%,#ff2e63);margin:0;padding:18px 14px 28px;color:#fff}
+#screen-parametres .barre-recherche{margin-top:-16px;position:relative;z-index:2;box-shadow:0 6px 18px #0008}
 .conversation{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 16px}
-.conversation img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--violet)}
+.conversation .avatar-lettre{width:52px;height:52px;font-size:21px}
 .conversation .c-nom{font-weight:700;font-size:15px}
 .conversation .c-dernier{color:var(--gris);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 .bulle-zone{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -150,25 +187,29 @@ input,textarea{font-family:inherit;color:inherit}
 .bulle.moi{background:var(--violet);align-self:flex-end}
 .saisie{display:flex;gap:8px;padding:10px 12px 76px;border-top:1px solid var(--ligne);align-items:center}
 .saisie input{flex:1;background:#1c1c1c;border:none;outline:none;border-radius:22px;padding:11px 15px;font-size:14px;color:#fff}
+</style><style>
 #studio-zone{position:relative;flex:1;background:#0a0a0a;overflow:hidden;color:#fff}
 #camera,#apercu-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .studio-vide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--gris);text-align:center;padding:24px}
-.outils{position:absolute;right:10px;top:76px;z-index:5;display:flex;flex-direction:column;gap:19px}
-.outil{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;text-shadow:0 1px 4px #000}
+.studio-qualite{position:absolute;top:60px;left:14px;z-index:6;background:#0009;border-radius:14px;padding:5px 11px;font-size:11px;font-weight:700}
+.studio-effets{position:absolute;top:60px;right:14px;z-index:6;background:#0009;border-radius:14px;padding:5px 11px;font-size:11px;font-weight:700;color:#fff}
+.outils{position:absolute;right:10px;top:104px;z-index:5;display:flex;flex-direction:column;gap:15px}
+.outil{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;text-shadow:0 1px 4px #000;color:#fff}
 .studio-bas{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14px;background:linear-gradient(transparent,#000d)}
+.durees{display:flex;justify-content:center;gap:8px;padding-bottom:12px}
+.duree{background:#ffffff2b;color:#fff;border-radius:16px;padding:6px 13px;font-size:12px;font-weight:700}
+.duree.actif{background:#fff;color:#000}
 .filtres{display:flex;gap:10px;overflow-x:auto;padding-bottom:13px;scrollbar-width:none}
-.filtre{flex:0 0 auto;text-align:center;font-size:11px;font-weight:600}
+.filtre{flex:0 0 auto;text-align:center;font-size:11px;font-weight:600;color:#fff}
 .filtre i{display:block;width:46px;height:46px;border-radius:50%;border:2px solid #fff;margin-bottom:4px}
 .filtre.actif i{border-color:var(--rose);transform:scale(1.08)}
 .studio-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.studio-petit{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;min-width:58px;cursor:pointer}
+.studio-petit{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;min-width:58px;cursor:pointer;color:#fff}
 .enregistrer{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:var(--rose)}
 .enregistrer.rec{border-radius:20px;transform:scale(.82)}
-.durees{display:flex;justify-content:center;gap:8px;padding-bottom:12px}
-.duree{background:#ffffff2b;border-radius:16px;padding:6px 13px;font-size:12px;font-weight:700}
-.duree.actif{background:#fff;color:#000}
-.champ{width:100%;background:#1c1c1c;border:1px solid var(--ligne);border-radius:10px;padding:12px;font-size:14px;outline:none;margin-bottom:10px;color:#fff}
-label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:13px 0 7px}
+.studio-onglets{display:flex;justify-content:center;gap:26px;padding-top:11px;font-size:13px;font-weight:700}
+.studio-onglets button{opacity:.65;color:#fff}
+.studio-onglets button.actif{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}
 .voile{position:absolute;inset:0;background:#0009;z-index:40;display:none}
 .voile.ouvert{display:block}
 .feuille{position:absolute;left:0;right:0;bottom:0;z-index:41;background:#151515;color:#fff;border-radius:18px 18px 0 0;max-height:74%;display:none;flex-direction:column;animation:monte .22s ease}
@@ -178,13 +219,12 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
 .feuille-tete button{margin-left:auto;color:#ccc}
 .feuille-corps{overflow-y:auto;padding:6px 16px 18px}
 .commentaire{display:flex;gap:10px;padding:10px 0}
-.commentaire img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--violet);flex:0 0 auto}
+.commentaire .avatar-lettre{width:36px;height:36px;font-size:15px}
 .commentaire .co-pseudo{font-size:13px;font-weight:700;opacity:.75}
 .commentaire .co-texte{font-size:14px;margin-top:2px;line-height:1.4}
 .commentaire .co-actions{display:flex;gap:15px;margin-top:6px;font-size:12px;color:var(--gris);align-items:center}
 .commentaire .co-actions button{color:inherit;display:flex;align-items:center;gap:4px}
 .epingle{font-size:11px;color:var(--rose);font-weight:800;display:flex;align-items:center;gap:4px}
-.menu-ligne{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 2px;font-size:15px;border-bottom:1px solid #222}
 .cadeaux{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:8px}
 .cadeau{background:#202020;color:#fff;border-radius:13px;padding:12px 4px;text-align:center;font-size:12px}
 .cadeau span{display:block;font-size:30px;margin-bottom:4px}
@@ -193,7 +233,9 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
 .son-haut .pochette{width:104px;height:104px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--rose));display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff}
 .son-haut h2{font-size:18px;line-height:1.3}
 .son-haut p{color:var(--gris);font-size:13px;margin-top:5px}
-.formulaire{padding:8px 20px}
+.carte-solde{background:radial-gradient(circle at 85% 15%,#ff8fb3 0,transparent 42%),radial-gradient(circle at 10% 90%,#a78bfa 0,transparent 45%),linear-gradient(135deg,#7c3aed,#ff2e63);border-radius:20px;padding:22px;text-align:center;color:#fff}
+.carte-premium{background:radial-gradient(circle at 85% 10%,#fde68a 0,transparent 45%),linear-gradient(135deg,#451a03,#b45309 55%,#f59e0b);border-radius:20px;padding:22px;text-align:center;color:#fff}
+.note-retrait{text-align:center;color:var(--gris);font-size:12px;padding:16px 8px}
 #toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:90;background:#fff;color:#000;font-size:13px;font-weight:700;border-radius:22px;padding:10px 17px;display:none;max-width:88%;text-align:center}
 #toast.visible{display:block}
 .badge-direct{position:absolute;top:14px;left:14px;z-index:6;background:var(--rose);color:#fff;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:900;display:flex;gap:6px;align-items:center}
@@ -201,17 +243,7 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
 </style>
 </head>
 <body>
-<div id="app"><style>
-.carre{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
-.menu-ligne .fleche{margin-left:auto;color:var(--gris);font-size:19px}
-.interrupteur{margin-left:auto;width:48px;height:28px;border-radius:20px;background:#333;position:relative;flex:0 0 auto}
-.interrupteur i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
-.interrupteur.on{background:var(--violet)}
-.interrupteur.on i{left:23px}
-</style>
-
-<!-- ACCUEIL -->
-<section class="screen active" id="screen-feed">
+<div id="app"><section class="screen active" id="screen-feed">
   <div id="feed"></div>
   <div class="top-feed">
     <div class="logo">Blink<b>.</b></div>
@@ -221,7 +253,6 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
   </div>
 </section>
 
-<!-- DECOUVRIR -->
 <section class="screen" id="screen-decouvrir">
   <div class="entete"><h1 data-i18n="decouvrir">Découvrir</h1></div>
   <div class="barre-recherche"><script>document.write(icone('recherche',20))</script><input id="champ-recherche" placeholder="Rechercher un créateur, un son..." oninput="rechercher(this.value)"></div>
@@ -229,6 +260,7 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
     <div class="chips">
       <button class="chip actif" onclick="filtrerDecouvrir('Tout',this)">Tout</button>
       <button class="chip" onclick="filtrerDecouvrir('#Blink',this)">#Blink</button>
+      <button class="chip" onclick="filtrerDecouvrir('#Bunia',this)">#Bunia</button>
       <button class="chip" onclick="filtrerDecouvrir('#Afrique',this)">#Afrique</button>
       <button class="chip" onclick="filtrerDecouvrir('#Musique',this)">#Musique</button>
       <button class="chip" onclick="filtrerDecouvrir('#Danse',this)">#Danse</button>
@@ -240,7 +272,6 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
   </div>
 </section>
 
-<!-- NOTIFICATIONS -->
 <section class="screen" id="screen-notifications">
   <div class="entete">
     <button class="retour" onclick="aller('profil')"><script>document.write(icone('retour',24))</script></button>
@@ -250,7 +281,6 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
   <div class="scroll" id="liste-notifications"></div>
 </section>
 
-<!-- MESSAGES -->
 <section class="screen" id="screen-messages">
   <div class="entete"><h1 data-i18n="messages">Messages</h1><button class="retour" onclick="nouvelleConversation()"><script>document.write(icone('crayon',23))</script></button></div>
   <div class="scroll" id="liste-conversations"></div>
@@ -267,202 +297,166 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
     <input id="champ-message" placeholder="Écris un message..." onkeydown="if(event.key==='Enter')envoyerMessage()">
     <button class="btn btn-petit" onclick="envoyerMessage()"><script>document.write(icone('envoyer',19))</script></button>
   </div>
-</section>
-
-<!-- PROFIL -->
-<section class="screen" id="screen-profil">
+</section><section class="screen" id="screen-profil">
   <div class="entete">
-    <button class="retour" onclick="aller('notifications')" style="position:relative"><script>document.write(icone('cloche',24))</script><span class="notif-point" id="point-notif" style="display:none"></span></button>
-    <h1 id="profil-pseudo-tete" style="text-align:center;font-size:17px"></h1>
-    <button class="retour" onclick="aller('parametres')"><script>document.write(icone('menu',24))</script></button>
+    <h1 id="profil-pseudo-tete" style="font-size:17px"></h1>
+    <button class="retour" onclick="aller('notifications')"><script>document.write(icone('cloche',24))</script></button>
+    <button class="retour" onclick="partagerProfil()"><script>document.write(icone('partager',23))</script></button>
+    <button class="retour" onclick="aller('parametres')"><script>document.write(icone('menu',25))</script></button>
   </div>
   <div class="scroll">
     <div class="profil-haut">
-      <img class="avatar" id="profil-avatar" alt="">
-      <div class="nom" id="profil-nom"></div>
+      <div class="anneau-avatar"><div class="avatar-lettre" id="profil-avatar">?</div></div>
+      <div class="nom"><span id="profil-pseudo"></span><span id="profil-badge"></span></div>
+      <div id="profil-etiquette"></div>
       <div class="bio" id="profil-bio"></div>
       <div class="stats">
-        <button class="stat" onclick="ouvrirListe('abonnements')"><b id="stat-abonnements">0</b><span data-i18n="abonnements">Abonnements</span></button>
-        <button class="stat" onclick="ouvrirListe('abonnes')"><b id="stat-abonnes">0</b><span data-i18n="abonnes">Abonnés</span></button>
-        <button class="stat" onclick="ouvrirListe('jaime')"><b id="stat-jaime">0</b><span data-i18n="jaime">J'aime</span></button>
+        <div class="stat"><b id="stat-suivis">0</b><span>Suivis</span></div>
+        <div class="stat"><b id="stat-abonnes">0</b><span>Abonnés</span></div>
+        <div class="stat"><b id="stat-jaime">0</b><span>J'aime</span></div>
       </div>
       <div class="profil-btns">
-        <button class="btn gris" onclick="ouvrirEdition()"><script>document.write(icone('crayon',17))</script><span data-i18n="modifier">Modifier le profil</span></button>
-        <button class="btn" style="background:linear-gradient(90deg,var(--violet),var(--rose))" onclick="demarrerDirect()"><script>document.write(icone('direct',18))</script><span data-i18n="direct">Passer en direct</span></button>
+        <button class="btn" id="btn-profil-1" onclick="actionProfil1()">Modifier le profil</button>
+        <button class="btn gris" id="btn-profil-2" onclick="actionProfil2()">Partager</button>
       </div>
-      <button class="coins" onclick="aller('monetisation')"><script>document.write(icone('coin',22))</script><span data-i18n="coins">Mes Coins Blink</span><b id="mes-coins">0</b></button>
+      <button class="coins" id="bloc-coins" onclick="aller('monetisation')">
+        <span class="piece-or"><script>document.write(icone('coin',20))</script></span>
+        <span>Blink Coins<span class="sous" id="coins-sous">Monétisation et Premium</span></span>
+        <b id="coins-montant">0</b>
+      </button>
     </div>
     <div class="onglets-profil">
-      <button class="actif" onclick="ongletProfil('videos',this)">Mes vidéos</button>
-      <button onclick="ongletProfil('likees',this)">Likées</button>
-      <button onclick="ongletProfil('favoris',this)">Favoris</button>
-      <button onclick="ongletProfil('brouillons',this)">Brouillons</button>
+      <button class="actif" id="pt-videos" onclick="ongletProfil('videos')"><script>document.write(icone('grille',17))</script>Vidéos</button>
+      <button id="pt-aimes" onclick="ongletProfil('aimes')"><script>document.write(icone('coeur',17))</script>Aimées</button>
+      <button id="pt-favoris" onclick="ongletProfil('favoris')"><script>document.write(icone('marque',17))</script>Favoris</button>
+      <button id="pt-privees" onclick="ongletProfil('privees')"><script>document.write(icone('cadenas',17))</script>Privées</button>
     </div>
     <div class="grille" id="grille-profil"></div>
-    <div class="vide" id="profil-vide" style="display:none"></div>
   </div>
 </section>
 
-<!-- PARAMETRES -->
-<section class="screen" id="screen-parametres">
+<section class="screen" id="screen-modifier">
   <div class="entete">
     <button class="retour" onclick="aller('profil')"><script>document.write(icone('retour',24))</script></button>
-    <h1 data-i18n="parametres">Paramètres</h1>
-  </div>
-  <div class="barre-recherche"><script>document.write(icone('recherche',20))</script><input placeholder="Rechercher un réglage..." oninput="filtrerParametres(this.value)"></div>
-  <div class="scroll" id="liste-parametres" style="padding-left:16px;padding-right:16px">
-    <div class="section-titre" style="padding-left:0">Compte</div>
-    <button class="menu-ligne" onclick="ouvrirEdition()"><span class="carre" style="background:#7c3aed"><script>document.write(icone('profil',21))</script></span>Modifier le profil<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirConnexion()"><span class="carre" style="background:#2563eb"><script>document.write(icone('lien',21))</script></span>Connexion et e-mail<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('securite')"><span class="carre" style="background:#16a34a"><script>document.write(icone('alerte',21))</script></span>Sécurité et mot de passe<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('confidentialite')"><span class="carre" style="background:#0891b2"><script>document.write(icone('oeil',21))</script></span>Confidentialité<span class="fleche">›</span></button>
-    <div class="section-titre" style="padding-left:0">Argent</div>
-    <button class="menu-ligne" onclick="aller('monetisation')"><span class="carre" style="background:#f59e0b"><script>document.write(icone('coin',21))</script></span>Monétisation et Coins<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('statistiques')"><span class="carre" style="background:#db2777"><script>document.write(icone('video',21))</script></span>Statistiques créateur<span class="fleche">›</span></button>
-    <div class="section-titre" style="padding-left:0">Application</div>
-    <button class="menu-ligne" onclick="aller('langue')"><span class="carre" style="background:#7c3aed"><script>document.write(icone('decouvrir',21))</script></span><span data-i18n="langue">Langue</span><b id="langue-actuelle" style="margin-left:auto;color:var(--gris)">Français</b><span class="fleche" style="margin-left:6px">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('notifications')"><span class="carre" style="background:#ff2e63"><script>document.write(icone('cloche',21))</script></span>Notifications<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('lecture')"><span class="carre" style="background:#ea580c"><script>document.write(icone('lecture',21))</script></span>Lecture et données<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('apparence')"><span class="carre" style="background:#334155"><script>document.write(icone('filtres',21))</script></span>Apparence et mode sombre<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('contenu')"><span class="carre" style="background:#65a30d"><script>document.write(icone('favori',21))</script></span>Historique et téléchargements<span class="fleche">›</span></button>
-    <div class="section-titre" style="padding-left:0">Aide</div>
-    <button class="menu-ligne" onclick="ouvrirReglage('aide')"><span class="carre" style="background:#0284c7"><script>document.write(icone('message',21))</script></span>Centre d'aide<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="ouvrirReglage('apropos')"><span class="carre" style="background:#475569"><script>document.write(icone('alerte',21))</script></span>À propos de Blink<span class="fleche">›</span></button>
-    <button class="menu-ligne" onclick="seDeconnecter()" style="color:var(--rose)"><span class="carre" style="background:#3f3f46"><script>document.write(icone('fermer',21))</script></span>Se déconnecter</button>
-    <button class="menu-ligne" onclick="supprimerCompte()" style="color:var(--rose)"><span class="carre" style="background:#7f1d1d"><script>document.write(icone('poubelle',21))</script></span>Supprimer mon compte</button>
-  </div>
-</section>
-
-<!-- REGLAGE DYNAMIQUE -->
-<section class="screen" id="screen-reglage">
-  <div class="entete">
-    <button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button>
-    <h1 id="reglage-titre" style="font-size:18px"></h1>
-  </div>
-  <div class="scroll" id="reglage-corps" style="padding-left:16px;padding-right:16px"></div>
-</section>
-
-<!-- MONETISATION -->
-<section class="screen" id="screen-monetisation">
-  <div class="entete">
-    <button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button>
-    <h1 style="font-size:18px">Monétisation</h1>
+    <h1>Modifier le profil</h1>
   </div>
   <div class="scroll formulaire">
-    <div style="background:linear-gradient(135deg,var(--violet),var(--rose));border-radius:18px;padding:22px;text-align:center;color:#fff">
-      <div style="font-size:13px;opacity:.9">Solde Coins</div>
-      <div id="solde-coins" style="font-size:38px;font-weight:900">0</div>
-      <div id="solde-argent" style="font-size:14px;opacity:.95"></div>
-    </div>
-    <label class="etiquette">Recharger des Coins</label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
-      <button class="btn gris" onclick="recharger(100)">100 Coins</button>
-      <button class="btn gris" onclick="recharger(500)">500 Coins</button>
-      <button class="btn gris" onclick="recharger(1000)">1 000 Coins</button>
-      <button class="btn gris" onclick="recharger(5000)">5 000 Coins</button>
-    </div>
-    <label class="etiquette">Retrait Mobile Money</label>
-    <input class="champ" id="retrait-numero" type="tel" placeholder="Numéro Mobile Money, ex : 099...">
-    <input class="champ" id="retrait-montant" type="number" placeholder="Montant en Coins, minimum 1 000">
-    <button class="btn" style="width:100%;background:linear-gradient(90deg,var(--violet),var(--rose))" onclick="demanderRetrait()">Demander le retrait</button>
-    <label class="etiquette">Historique</label>
-    <div id="historique-argent"></div>
-    <label class="etiquette">Programme partenaires Blink</label>
-    <div class="vide" style="padding:6px 2px;text-align:left">
-      Reçois des cadeaux sur tes vidéos et pendant tes directs. 1 000 Coins de cadeaux reçus = 1 000 Coins retirables. Le paiement réel Mobile Money s'activera avec la base de données, ta demande est déjà enregistrée ici avec un code.
-    </div>
+    <label class="etiquette">Photo de profil</label>
+    <input class="champ" type="file" id="mod-photo" accept="image/*">
+    <label class="etiquette">Pseudo</label>
+    <input class="champ" id="mod-pseudo" maxlength="24">
+    <label class="etiquette">Bio</label>
+    <textarea class="champ" id="mod-bio" rows="3" maxlength="120"></textarea>
+    <label class="etiquette">Lien dans la bio</label>
+    <input class="champ" id="mod-lien" placeholder="https://...">
+    <button class="btn degrade" style="width:100%;margin-top:8px" onclick="sauverProfil()">Enregistrer</button>
   </div>
 </section>
 
-<!-- LANGUE -->
-<section class="screen" id="screen-langue">
+<section class="screen" id="screen-compte">
   <div class="entete">
     <button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button>
-    <h1 style="font-size:18px" data-i18n="langue">Langue</h1>
+    <h1>Mon compte</h1>
   </div>
-  <div class="scroll" style="padding-left:16px;padding-right:16px" id="liste-langues"></div>
-</section><!-- STUDIO -->
-<section class="screen" id="screen-studio">
+  <div class="scroll formulaire">
+    <label class="etiquette">Email</label>
+    <input class="champ" id="compte-email" type="email">
+    <label class="etiquette">Téléphone</label>
+    <input class="champ" id="compte-tel" type="tel">
+    <label class="etiquette">Nouveau mot de passe</label>
+    <input class="champ" id="compte-mdp" type="password" placeholder="Laisser vide pour garder l'ancien">
+    <button class="btn degrade" style="width:100%" onclick="sauverCompte()">Enregistrer</button>
+    <button class="btn gris" style="width:100%;margin-top:16px" onclick="deconnecter()">Se déconnecter</button>
+    <button class="btn rose" style="width:100%;margin-top:10px" onclick="supprimerCompte()">Supprimer mon compte</button>
+  </div>
+</section><section class="screen" id="screen-studio">
   <div id="studio-zone">
     <video id="camera" autoplay muted playsinline></video>
-    <video id="apercu-video" loop playsinline></video>
+    <video id="apercu-video" playsinline loop></video>
     <div class="studio-vide" id="studio-vide">
-      <script>document.write(icone('camera',54))</script>
-      <div>Appuie sur Caméra pour filmer,<br>ou choisis une vidéo dans ta galerie.</div>
+      <script>document.write(icone('camera',52))</script>
+      <div>Allume la caméra<br>ou choisis une vidéo</div>
     </div>
-    <div id="sticker-pose" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;pointer-events:none;z-index:4"></div>
-    <div id="compte-rebours" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:90px;font-weight:900;z-index:8;text-shadow:0 2px 20px #000"></div>
-    <div style="position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;padding:14px;background:linear-gradient(#000a,transparent)">
-      <button class="retour" onclick="fermerStudio()"><script>document.write(icone('fermer',26))</script></button>
-      <b style="flex:1;text-align:center">Créer</b>
-      <button class="btn btn-petit" id="btn-suivant" onclick="allerPublication()" disabled>Suivant</button>
-    </div>
+    <div class="studio-qualite">HD 1080p</div>
+    <button class="studio-effets" onclick="toast('Effets : beauté, fond flou, stickers')">Effets</button>
+    <button class="retour" style="position:absolute;top:14px;left:14px;z-index:6;color:#fff" onclick="fermerStudio()"><script>document.write(icone('croix',26))</script></button>
     <div class="outils">
-      <button class="outil" onclick="ouvrirSons('studio')"><script>document.write(icone('musique',25))</script>Sons</button>
       <button class="outil" onclick="retournerCamera()"><script>document.write(icone('retourner',25))</script>Retourner</button>
-      <button class="outil" onclick="defilerFiltres()"><script>document.write(icone('filtres',25))</script>Filtres</button>
-      <button class="outil" onclick="ouvrirStickers()"><script>document.write(icone('sticker',25))</script>Stickers</button>
-      <button class="outil" onclick="changerMinuteur()"><script>document.write(icone('vitesse',25))</script><span id="minuteur-label">Minuteur</span></button>
-      <button class="outil" onclick="changerVitesse()"><script>document.write(icone('lecture',25))</script><span id="vitesse-label">1x</span></button>
+      <button class="outil" onclick="ajouterSonStudio()"><script>document.write(icone('musique',25))</script>Son</button>
+      <button class="outil" onclick="vitesseStudio()"><script>document.write(icone('vitesse',25))</script><span id="vitesse-txt">1x</span></button>
+      <button class="outil" onclick="minuteurStudio()"><script>document.write(icone('minuteur',25))</script><span id="minuteur-txt">Minuteur</span></button>
+      <button class="outil" onclick="texteStudio()"><script>document.write(icone('texte',25))</script>Texte</button>
+      <button class="outil" onclick="stickerStudio()"><script>document.write(icone('etoile',25))</script>Sticker</button>
+      <button class="outil" id="outil-flash" onclick="flashStudio()"><script>document.write(icone('flash',25))</script>Flash</button>
     </div>
+    <div class="texte-sur-video" id="studio-texte" style="display:none"></div>
+    <div class="sticker-sur-video" id="studio-sticker" style="display:none"></div>
     <div class="studio-bas">
       <div class="durees">
-        <button class="duree actif" onclick="choisirDuree(15,this)">15s</button>
-        <button class="duree" onclick="choisirDuree(60,this)">60s</button>
-        <button class="duree" onclick="choisirDuree(180,this)">3 min</button>
+        <button class="duree actif" onclick="dureeStudio(15,this)">15 s</button>
+        <button class="duree" onclick="dureeStudio(60,this)">60 s</button>
+        <button class="duree" onclick="dureeStudio(180,this)">3 min</button>
+        <button class="duree" onclick="dureeStudio(600,this)">10 min</button>
       </div>
       <div class="filtres" id="filtres"></div>
       <div class="studio-actions">
-        <label class="studio-petit"><script>document.write(icone('galerie',27))</script>Galerie<input type="file" accept="video/*" hidden onchange="choisirVideo(this)"></label>
-        <button class="enregistrer" id="btn-rec" onclick="basculerEnregistrement()"></button>
-        <button class="studio-petit" onclick="demarrerCamera()"><script>document.write(icone('camera',27))</script>Caméra</button>
+        <label class="studio-petit"><script>document.write(icone('image',27))</script>Importer<input type="file" id="import-video" accept="video/*" hidden></label>
+        <button class="enregistrer" id="btn-rec" onclick="boutonRec()"></button>
+        <button class="studio-petit" id="btn-camera" onclick="allumerCamera()"><script>document.write(icone('camera',27))</script>Caméra</button>
       </div>
-      <div id="studio-info" style="text-align:center;font-size:12px;color:#ddd;padding-top:9px"></div>
+      <div class="studio-onglets">
+        <button onclick="toast('Photo : bientôt')">Photo</button>
+        <button class="actif">Vidéo</button>
+        <button onclick="aller('live');preparerLive()">LIVE</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- PUBLICATION -->
-<section class="screen" id="screen-publication">
+<section class="screen" id="screen-publier">
   <div class="entete">
     <button class="retour" onclick="aller('studio')"><script>document.write(icone('retour',24))</script></button>
-    <h1 style="font-size:18px">Publier</h1>
+    <h1>Publier</h1>
   </div>
   <div class="scroll formulaire">
-    <video id="pub-apercu" loop muted playsinline style="width:130px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#1a1a1a;display:block"></video>
+    <video id="publier-apercu" controls playsinline loop style="width:100%;max-height:300px;border-radius:14px;background:#000"></video>
     <label class="etiquette">Description</label>
-    <textarea class="champ" id="pub-desc" rows="3" placeholder="Décris ta vidéo..."></textarea>
-    <div class="chips" style="padding:0 0 6px">
-      <button class="chip" onclick="ajouterHashtag('#Blink')">#Blink</button>
-      <button class="chip" onclick="ajouterHashtag('#Afrique')">#Afrique</button>
-      <button class="chip" onclick="ajouterHashtag('#Musique')">#Musique</button>
-      <button class="chip" onclick="ajouterHashtag('#Danse')">#Danse</button>
-      <button class="chip" onclick="ajouterHashtag('#Humour')">#Humour</button>
-    </div>
+    <textarea class="champ" id="pub-desc" rows="3" placeholder="Décris ta vidéo #Blink #Bunia"></textarea>
     <label class="etiquette">Son</label>
-    <button class="menu-ligne" onclick="ouvrirSons('publication')"><script>document.write(icone('musique',22))</script><span id="pub-son">Son original</span><span class="fleche">›</span></button>
-    <label class="etiquette">Qui peut voir cette vidéo</label>
-    <select class="champ" id="pub-visibilite">
+    <input class="champ" id="pub-son" placeholder="Titre du son">
+    <label class="etiquette">Qui peut voir cette vidéo ?</label>
+    <select class="champ" id="pub-conf">
       <option value="public">Tout le monde</option>
-      <option value="abonnes">Mes abonnés</option>
-      <option value="prive">Moi uniquement</option>
+      <option value="prive">Privée, moi seul</option>
     </select>
-    <label class="etiquette">Autoriser</label>
-    <button class="menu-ligne" onclick="basculerReglage('autoriserCommentaires',this)">Commentaires<span class="interrupteur on"><i></i></span></button>
-    <button class="menu-ligne" onclick="basculerReglage('autoriserDuo',this)">Duo et collage<span class="interrupteur on"><i></i></span></button>
-    <button class="menu-ligne" onclick="basculerReglage('autoriserTelechargement',this)">Téléchargement<span class="interrupteur on"><i></i></span></button>
-    <div style="display:flex;gap:9px;margin-top:20px">
-      <button class="btn gris" style="flex:1" onclick="publier(true)">Brouillon</button>
-      <button class="btn rose" style="flex:1" onclick="publier(false)">Publier</button>
+    <button class="btn gris" style="width:100%" onclick="toast('Brouillon enregistré')">Enregistrer en brouillon</button>
+    <button class="btn degrade" style="width:100%;margin-top:10px" onclick="publier()">Publier maintenant</button>
+  </div>
+</section><section class="screen" id="screen-live">
+  <div style="position:relative;flex:1;background:#000;color:#fff;overflow:hidden">
+    <video id="live-video" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;display:none"></video>
+    <div class="studio-vide" id="live-vide">
+      <script>document.write(icone('direct',54))</script>
+      <div>Passe en direct<br>et reçois des cadeaux</div>
+    </div>
+    <div class="badge-direct" id="live-badge" style="display:none"><script>document.write(icone('direct',15))</script>LIVE · <span id="live-spectateurs">0</span></div>
+    <button class="retour" style="position:absolute;top:14px;right:14px;z-index:6;color:#fff" onclick="quitterLive()"><script>document.write(icone('croix',25))</script></button>
+    <div id="live-chat" style="position:absolute;left:12px;right:90px;bottom:96px;z-index:5;display:flex;flex-direction:column;gap:6px;font-size:13px;text-shadow:0 1px 5px #000"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:6;padding:14px 14px 78px;background:linear-gradient(transparent,#000d)">
+      <input class="champ" id="live-titre" placeholder="Titre de ton live..." style="background:#ffffff22;color:#fff;border:none">
+      <div style="display:flex;gap:8px">
+        <button class="btn rose" id="btn-live" style="flex:1" onclick="basculeLive()">Commencer le LIVE</button>
+        <button class="btn gris" onclick="ouvrirCadeaux()"><script>document.write(icone('cadeau',20))</script></button>
+        <button class="btn gris" onclick="toast('Inviter un invité : bientôt')"><script>document.write(icone('plus',20))</script></button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SON -->
 <section class="screen" id="screen-son">
   <div class="entete">
     <button class="retour" onclick="aller('feed')"><script>document.write(icone('retour',24))</script></button>
-    <h1 style="font-size:18px">Son</h1>
+    <h1>Son</h1>
   </div>
   <div class="scroll">
     <div class="son-haut">
@@ -470,1212 +464,1589 @@ label.etiquette{display:block;font-size:13px;font-weight:700;opacity:.85;margin:
       <div>
         <h2 id="son-titre"></h2>
         <p id="son-artiste"></p>
-        <p id="son-usages"></p>
+        <p id="son-nombre"></p>
       </div>
     </div>
-    <div style="display:flex;gap:9px;padding:0 16px 8px">
-      <button class="btn gris" style="flex:1" id="btn-ecouter" onclick="ecouterSon()">Écouter</button>
-      <button class="btn rose" style="flex:1" onclick="utiliserSon()">Utiliser ce son</button>
+    <div style="padding:0 16px 16px">
+      <button class="btn degrade" style="width:100%" onclick="utiliserSon()">Utiliser ce son</button>
+      <button class="btn gris" style="width:100%;margin-top:9px" id="btn-favori-son" onclick="favoriSon()">Ajouter aux favoris</button>
     </div>
     <div class="section-titre">Vidéos avec ce son</div>
     <div class="grille" id="grille-son"></div>
   </div>
 </section>
 
-<!-- CONNEXION -->
-<section class="screen" id="screen-connexion">
-  <div class="entete">
-    <button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button>
-    <h1 style="font-size:18px">Connexion</h1>
-  </div>
-  <div class="scroll formulaire">
-    <div style="text-align:center;padding:18px 0 8px">
-      <div style="font-size:34px;font-weight:900;font-style:italic">Blink<span style="color:var(--violet)">.</span></div>
-      <div style="color:var(--gris);font-size:13px;margin-top:5px">Connecte-toi pour retrouver ton compte partout.</div>
-    </div>
-    <label class="etiquette">E-mail ou pseudo</label>
-    <input class="champ" id="connexion-id" placeholder="ex : hollychrist.officiel">
-    <label class="etiquette">Mot de passe</label>
-    <input class="champ" id="connexion-mdp" type="password" placeholder="Ton mot de passe">
-    <button class="btn" style="width:100%;margin-top:8px" onclick="seConnecter()">Se connecter</button>
-    <button class="btn gris" style="width:100%;margin-top:9px" onclick="creerCompte()">Créer un compte</button>
-    <div class="vide" style="padding:20px 4px">La vraie connexion entre téléphones s'activera avec la base de données. Ici, ton compte est enregistré dans ce téléphone.</div>
-  </div>
-</section>
-
-<!-- MODIFIER PROFIL -->
-<section class="screen" id="screen-edition">
+<section class="screen" id="screen-abonnes">
   <div class="entete">
     <button class="retour" onclick="aller('profil')"><script>document.write(icone('retour',24))</script></button>
-    <h1 style="font-size:18px">Modifier le profil</h1>
-    <button class="btn btn-petit" onclick="enregistrerProfil()">OK</button>
+    <h1 id="abonnes-titre">Abonnés</h1>
   </div>
-  <div class="scroll formulaire">
-    <div style="text-align:center;padding:8px 0">
-      <img id="edition-avatar" style="width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--violet)" alt="">
-      <label style="display:block;color:var(--rose);font-weight:700;font-size:14px;margin-top:9px;cursor:pointer">Changer la photo<input type="file" accept="image/*" hidden onchange="changerPhoto(this)"></label>
+  <div class="scroll" id="liste-abonnes"></div>
+</section><section class="screen" id="screen-monetisation">
+  <div class="entete">
+    <button class="retour" onclick="aller('profil')"><script>document.write(icone('retour',24))</script></button>
+    <h1>Monétisation</h1>
+  </div>
+  <div class="scroll" style="padding:6px 16px 82px">
+    <div class="carte-solde">
+      <div style="font-size:13px;opacity:.9">Ton solde Blink Coins</div>
+      <div style="font-size:42px;font-weight:900;margin:6px 0" id="solde-coins">0</div>
+      <div style="font-size:13px" id="solde-dollars">≈ 0,00 $</div>
+      <div style="font-size:11px;opacity:.85;margin-top:8px">1 000 coins = 1 $ · Retrait dès 5 000 coins</div>
     </div>
-    <label class="etiquette">Nom</label>
-    <input class="champ" id="edition-nom">
-    <label class="etiquette">Pseudo</label>
-    <input class="champ" id="edition-pseudo">
-    <label class="etiquette">Bio</label>
-    <textarea class="champ" id="edition-bio" rows="3"></textarea>
-    <label class="etiquette">Lien</label>
-    <input class="champ" id="edition-lien" placeholder="https://...">
+    <div style="display:flex;gap:9px;margin-top:14px">
+      <button class="btn degrade" style="flex:1" onclick="aller('recharge')">Recharger</button>
+      <button class="btn gris" style="flex:1" onclick="retirer()">Retirer</button>
+      <button class="btn or" style="flex:1" onclick="aller('premium')">Premium</button>
+    </div>
+    <div class="section-titre" style="padding-left:0">Gagner des coins</div>
+    <div id="missions"></div>
+    <div class="section-titre" style="padding-left:0">Historique</div>
+    <div id="historique-coins"></div>
+    <p class="note-retrait">Retrait par Airtel Money, Orange Money, M-Pesa ou Vodacom.<br>Délai : 24 à 72 heures après vérification.</p>
   </div>
 </section>
 
-<!-- DIRECT -->
-<section class="screen" id="screen-direct" style="background:#000;color:#fff">
-  <div style="position:relative;flex:1;overflow:hidden">
-    <video id="direct-video" autoplay muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-    <div class="badge-direct"><script>document.write(icone('direct',15))</script>EN DIRECT</div>
-    <div style="position:absolute;top:14px;right:14px;z-index:6;background:#0009;border-radius:16px;padding:6px 11px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center"><script>document.write(icone('oeil',16))</script><span id="direct-spectateurs">0</span></div>
-    <div id="direct-messages" style="position:absolute;left:12px;right:84px;bottom:86px;z-index:5;display:flex;flex-direction:column;gap:7px;font-size:13px;text-shadow:0 1px 5px #000"></div>
-    <div style="position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:12px;align-items:center">
-      <input id="direct-champ" placeholder="Écris dans le direct..." style="flex:1;background:#ffffff2b;border:none;outline:none;border-radius:22px;padding:11px 15px;color:#fff;font-size:14px" onkeydown="if(event.key==='Enter')envoyerDirect()">
-      <button onclick="ouvrirCadeaux(null)"><script>document.write(icone('cadeau',27))</script></button>
-      <button onclick="aimerDirect()" style="color:var(--rose)"><script>document.write(icone('coeur',28))</script></button>
-      <button class="btn rose btn-petit" onclick="terminerDirect()">Terminer</button>
+<section class="screen" id="screen-premium">
+  <div class="entete">
+    <button class="retour" onclick="aller('monetisation')"><script>document.write(icone('retour',24))</script></button>
+    <h1>Blink Premium</h1>
+  </div>
+  <div class="scroll" style="padding:6px 16px 82px">
+    <div class="carte-premium">
+      <script>document.write(icone('couronne',44))</script>
+      <div style="font-size:24px;font-weight:900;margin-top:8px">Blink Premium</div>
+      <div style="font-size:14px;opacity:.92;margin-top:5px">Badge vérifié, vidéos mises en avant,<br>aucune publicité, cadeaux exclusifs</div>
+      <div style="font-size:30px;font-weight:900;margin-top:14px">2 000 coins<span style="font-size:14px"> / mois</span></div>
+      <div id="premium-etat" style="font-size:13px;margin-top:7px"></div>
+    </div>
+    <button class="btn or" id="btn-premium" style="width:100%;margin-top:16px" onclick="acheterPremium()">Devenir Premium</button>
+    <div class="section-titre" style="padding-left:0">Avantages</div>
+    <div id="avantages-premium"></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-recharge">
+  <div class="entete">
+    <button class="retour" onclick="aller('monetisation')"><script>document.write(icone('retour',24))</script></button>
+    <h1>Recharger des coins</h1>
+  </div>
+  <div class="scroll" style="padding:6px 16px 82px">
+    <div class="section-titre" style="padding-left:0">Choisis un pack</div>
+    <div class="cadeaux" id="packs" style="grid-template-columns:repeat(3,1fr)"></div>
+    <label class="etiquette">Opérateur Mobile Money</label>
+    <select class="champ" id="operateur">
+      <option>Airtel Money</option>
+      <option>Orange Money</option>
+      <option>M-Pesa</option>
+      <option>Vodacom</option>
+    </select>
+    <label class="etiquette">Numéro de téléphone</label>
+    <input class="champ" id="numero-paiement" type="tel" placeholder="+243 ...">
+    <button class="btn degrade" style="width:100%;margin-top:6px" onclick="payer()">Payer et recevoir mes coins</button>
+    <p class="note-retrait">Paiement simulé dans cette version.<br>Le vrai paiement Mobile Money viendra avec le serveur.</p>
+  </div>
+</section><section class="screen" id="screen-parametres">
+  <div class="entete">
+    <button class="retour" onclick="aller('profil')"><script>document.write(icone('retour',24))</script></button>
+    <h1>Paramètres</h1>
+  </div>
+  <div class="barre-recherche"><script>document.write(icone('recherche',19))</script><input placeholder="Rechercher dans les paramètres" oninput="filtrerParametres(this.value)"></div>
+  <div class="scroll" style="padding:2px 16px 82px" id="liste-parametres">
+    <div class="section-titre" style="padding-left:0">Compte</div>
+    <button class="menu-ligne" onclick="aller('compte')"><span class="carre" style="background:#7c3aed"><script>document.write(icone('utilisateur',20))</script></span><span class="texte-ligne">Mon compte<span class="sous">Email, téléphone, mot de passe</span></span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="aller('confidentialite')"><span class="carre" style="background:#ff2e63"><script>document.write(icone('cadenas',20))</script></span><span class="texte-ligne">Confidentialité<span class="sous">Compte privé, bloqués, téléchargements</span></span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="aller('securite')"><span class="carre" style="background:#059669"><script>document.write(icone('bouclier',20))</script></span><span class="texte-ligne">Sécurité<span class="sous">Double authentification, sessions</span></span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="aller('premium')"><span class="carre" style="background:#f59e0b"><script>document.write(icone('couronne',20))</script></span><span class="texte-ligne">Blink Premium<span class="sous">Badge vérifié et avantages</span></span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="aller('monetisation')"><span class="carre" style="background:#d97706"><script>document.write(icone('coin',20))</script></span><span class="texte-ligne">Monétisation<span class="sous">Coins, retraits, missions</span></span><span class="fleche">›</span></button>
+
+    <div class="section-titre" style="padding-left:0">Application</div>
+    <div class="menu-ligne"><span class="carre" style="background:#111827"><script>document.write(icone('lune',20))</script></span><span class="texte-ligne">Mode sombre</span><button class="interrupteur on" id="inter-sombre" onclick="basculerSombre()"><i></i></button></div>
+    <div class="menu-ligne"><span class="carre" style="background:#f97316"><script>document.write(icone('cloche',20))</script></span><span class="texte-ligne">Notifications</span><button class="interrupteur on" id="inter-notif" onclick="basculerNotif()"><i></i></button></div>
+    <div class="menu-ligne"><span class="carre" style="background:#0ea5e9"><script>document.write(icone('lecture',20))</script></span><span class="texte-ligne">Lecture automatique</span><button class="interrupteur on" id="inter-autoplay" onclick="basculerAutoplay()"><i></i></button></div>
+    <div class="menu-ligne"><span class="carre" style="background:#6366f1"><script>document.write(icone('telecharger',20))</script></span><span class="texte-ligne">Économiseur de données<span class="sous">Qualité réduite sur mobile</span></span><button class="interrupteur" id="inter-data" onclick="basculerData()"><i></i></button></div>
+    <button class="menu-ligne" onclick="choisirLangue()"><span class="carre" style="background:#0891b2"><script>document.write(icone('globe',20))</script></span><span class="texte-ligne">Langue<span class="sous" id="langue-actuelle">Français</span></span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="toast('Qualité vidéo : HD 1080p')"><span class="carre" style="background:#db2777"><script>document.write(icone('video',20))</script></span><span class="texte-ligne">Qualité vidéo<span class="sous">HD 1080p</span></span><span class="fleche">›</span></button>
+
+    <div class="section-titre" style="padding-left:0">Aide</div>
+    <button class="menu-ligne" onclick="aller('aide')"><span class="carre" style="background:#2563eb"><script>document.write(icone('aide',20))</script></span><span class="texte-ligne">Centre d'aide</span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="signalerProbleme()"><span class="carre" style="background:#dc2626"><script>document.write(icone('alerte',20))</script></span><span class="texte-ligne">Signaler un problème</span><span class="fleche">›</span></button>
+    <button class="menu-ligne" onclick="aller('apropos')"><span class="carre" style="background:#475569"><script>document.write(icone('info',20))</script></span><span class="texte-ligne">À propos de Blink<span class="sous">Version 1.0 · Bunia, RDC</span></span><span class="fleche">›</span></button>
+
+    <button class="btn gris" style="width:100%;margin-top:20px" onclick="deconnecter()">Se déconnecter</button>
+  </div>
+</section><section class="screen" id="screen-confidentialite">
+  <div class="entete"><button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button><h1>Confidentialité</h1></div>
+  <div class="scroll" style="padding:2px 16px 82px">
+    <div class="menu-ligne"><span class="texte-ligne">Compte privé<span class="sous">Seuls tes abonnés voient tes vidéos</span></span><button class="interrupteur" id="inter-prive" onclick="basculerPrive()"><i></i></button></div>
+    <div class="menu-ligne"><span class="texte-ligne">Autoriser les commentaires</span><button class="interrupteur on" id="inter-commentaires" onclick="basculerReglage('commentaires')"><i></i></button></div>
+    <div class="menu-ligne"><span class="texte-ligne">Autoriser les duos</span><button class="interrupteur on" id="inter-duos" onclick="basculerReglage('duos')"><i></i></button></div>
+    <div class="menu-ligne"><span class="texte-ligne">Autoriser les téléchargements</span><button class="interrupteur on" id="inter-telechargements" onclick="basculerReglage('telechargements')"><i></i></button></div>
+    <div class="menu-ligne"><span class="texte-ligne">Messages de tout le monde</span><button class="interrupteur on" id="inter-messages" onclick="basculerReglage('messages')"><i></i></button></div>
+    <div class="section-titre" style="padding-left:0">Comptes bloqués</div>
+    <div id="liste-bloques"></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-securite">
+  <div class="entete"><button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button><h1>Sécurité</h1></div>
+  <div class="scroll" style="padding:2px 16px 82px">
+    <div class="menu-ligne"><span class="texte-ligne">Double authentification<span class="sous">Code par SMS à la connexion</span></span><button class="interrupteur" id="inter-2fa" onclick="basculerReglage('doubleAuth')"><i></i></button></div>
+    <div class="menu-ligne"><span class="texte-ligne">Alertes de connexion</span><button class="interrupteur on" id="inter-alertes" onclick="basculerReglage('alertes')"><i></i></button></div>
+    <div class="section-titre" style="padding-left:0">Sessions actives</div>
+    <div class="menu-ligne"><span class="texte-ligne">Cet appareil<span class="sous" id="session-info">Session actuelle</span></span><span style="color:#22c55e;font-weight:800;font-size:12px">ACTIF</span></div>
+    <button class="btn gris" style="width:100%;margin-top:18px" onclick="toast('Toutes les autres sessions sont fermées')">Fermer les autres sessions</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-aide">
+  <div class="entete"><button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button><h1>Centre d'aide</h1></div>
+  <div class="scroll" style="padding:2px 16px 82px" id="liste-aide"></div>
+</section>
+
+<section class="screen" id="screen-apropos">
+  <div class="entete"><button class="retour" onclick="aller('parametres')"><script>document.write(icone('retour',24))</script></button><h1>À propos</h1></div>
+  <div class="scroll" style="padding:10px 22px 82px;text-align:center">
+    <div style="font-size:44px;font-weight:900;font-style:italic;margin-top:16px">Blink<b style="color:#7c3aed">.</b></div>
+    <div style="height:4px;border-radius:4px;background:linear-gradient(90deg,#7c3aed,#ff2e63);max-width:150px;margin:6px auto"></div>
+    <p style="color:var(--gris);font-size:13px;margin-top:12px;line-height:1.6">Version 1.0<br>Créé à Bunia, République Démocratique du Congo.<br>La plateforme vidéo de l'Afrique.</p>
+    <div style="text-align:left;margin-top:24px">
+      <button class="menu-ligne" onclick="toast('Conditions : respect, pas de contenu interdit')"><span class="texte-ligne">Conditions d'utilisation</span><span class="fleche">›</span></button>
+      <button class="menu-ligne" onclick="toast('Tes données restent sur ton appareil')"><span class="texte-ligne">Politique de confidentialité</span><span class="fleche">›</span></button>
+      <button class="menu-ligne" onclick="toast('Règles : pas de violence, pas de haine')"><span class="texte-ligne">Règles de la communauté</span><span class="fleche">›</span></button>
     </div>
   </div>
 </section>
 
-<!-- FEUILLES DU BAS -->
+<section class="screen" id="screen-auth">
+  <div class="scroll" style="padding:34px 24px 82px">
+    <div style="text-align:center">
+      <div style="font-size:52px;font-weight:900;font-style:italic">Blink<b style="color:#7c3aed">.</b></div>
+      <div style="height:4px;border-radius:4px;background:linear-gradient(90deg,#7c3aed,#ff2e63);max-width:170px;margin:7px auto"></div>
+      <p style="color:var(--gris);font-size:14px;margin-top:13px">Crée, regarde, gagne.</p>
+    </div>
+    <div class="onglets-profil" style="margin-top:30px">
+      <button class="actif" id="auth-connexion" onclick="ongletAuth('connexion')">Connexion</button>
+      <button id="auth-inscription" onclick="ongletAuth('inscription')">Inscription</button>
+    </div>
+    <div id="form-inscription" style="display:none">
+      <label class="etiquette">Pseudo</label>
+      <input class="champ" id="ins-pseudo" placeholder="@tonpseudo">
+      <label class="etiquette">Email ou téléphone</label>
+      <input class="champ" id="ins-contact" placeholder="exemple@mail.com">
+      <label class="etiquette">Mot de passe</label>
+      <input class="champ" id="ins-mdp" type="password" placeholder="6 caractères minimum">
+      <button class="btn degrade" style="width:100%;margin-top:8px" onclick="inscrire()">Créer mon compte</button>
+    </div>
+    <div id="form-connexion">
+      <label class="etiquette">Pseudo</label>
+      <input class="champ" id="con-pseudo" placeholder="@tonpseudo">
+      <label class="etiquette">Mot de passe</label>
+      <input class="champ" id="con-mdp" type="password">
+      <button class="btn degrade" style="width:100%;margin-top:8px" onclick="connecter()">Se connecter</button>
+      <button class="btn gris" style="width:100%;margin-top:10px" onclick="entrerInvite()">Continuer en invité</button>
+    </div>
+  </div>
+</section><nav id="nav">
+  <button class="nav-btn actif" id="nav-feed" onclick="aller('feed')"><script>document.write(icone('maison',25))</script><span data-i18n="accueil">Accueil</span></button>
+  <button class="nav-btn" id="nav-decouvrir" onclick="aller('decouvrir')"><script>document.write(icone('boussole',25))</script><span data-i18n="decouvrir">Découvrir</span></button>
+  <button class="nav-btn" onclick="aller('studio')"><span class="creer"><script>document.write(icone('plus',20))</script></span></button>
+  <button class="nav-btn" id="nav-messages" onclick="aller('messages')"><script>document.write(icone('bulle',25))</script><span data-i18n="messages">Messages</span><span class="badge-nav" id="badge-messages" style="display:none">0</span></button>
+  <button class="nav-btn" id="nav-profil" onclick="ouvrirMonProfil()"><span class="avatar-lettre nav-avatar" id="nav-avatar">?</span><span data-i18n="profil">Profil</span></button>
+</nav>
+
 <div class="voile" id="voile" onclick="fermerFeuilles()"></div>
 
-<div class="feuille" id="feuille-commentaires" style="max-height:72%">
-  <div class="feuille-tete"><span id="commentaires-titre">Commentaires</span><button onclick="fermerFeuilles()"><script>document.write(icone('fermer',21))</script></button></div>
-  <div class="feuille-corps" id="liste-commentaires" style="flex:1"></div>
+<div class="feuille" id="feuille-commentaires">
+  <div class="feuille-tete"><span id="commentaires-titre">Commentaires</span><button onclick="fermerFeuilles()"><script>document.write(icone('croix',21))</script></button></div>
+  <div class="feuille-corps" id="liste-commentaires"></div>
   <div class="saisie" style="padding-bottom:14px">
     <input id="champ-commentaire" placeholder="Ajoute un commentaire..." onkeydown="if(event.key==='Enter')envoyerCommentaire()">
     <button class="btn btn-petit" onclick="envoyerCommentaire()"><script>document.write(icone('envoyer',18))</script></button>
   </div>
 </div>
 
+<div class="feuille" id="feuille-partage">
+  <div class="feuille-tete">Partager<button onclick="fermerFeuilles()"><script>document.write(icone('croix',21))</script></button></div>
+  <div class="feuille-corps" id="options-partage"></div>
+</div>
+
 <div class="feuille" id="feuille-cadeaux">
-  <div class="feuille-tete"><span>Offrir un cadeau</span><span id="cadeaux-solde" style="margin-left:12px;color:#ffd60a;font-size:13px"></span><button onclick="fermerFeuilles()"><script>document.write(icone('fermer',21))</script></button></div>
+  <div class="feuille-tete">Envoyer un cadeau · <span id="cadeaux-solde"></span><button onclick="fermerFeuilles()"><script>document.write(icone('croix',21))</script></button></div>
   <div class="feuille-corps"><div class="cadeaux" id="grille-cadeaux"></div></div>
 </div>
 
-<div class="feuille" id="feuille-menu">
-  <div class="feuille-tete"><span>Options</span><button onclick="fermerFeuilles()"><script>document.write(icone('fermer',21))</script></button></div>
-  <div class="feuille-corps" id="menu-corps"></div>
+<div class="feuille" id="feuille-options">
+  <div class="feuille-tete">Options<button onclick="fermerFeuilles()"><script>document.write(icone('croix',21))</script></button></div>
+  <div class="feuille-corps" id="options-video"></div>
 </div>
-
-<div class="feuille" id="feuille-sons" style="max-height:78%">
-  <div class="feuille-tete"><span>Choisir un son</span><button onclick="fermerFeuilles()"><script>document.write(icone('fermer',21))</script></button></div>
-  <div class="feuille-corps" id="liste-sons"></div>
-</div>
-
-<div class="feuille" id="feuille-liste" style="max-height:78%">
-  <div class="feuille-tete"><span id="liste-titre"></span><button onclick="fermerFeuilles()"><script>document.write(icone('fermer',21))</script></button></div>
-  <div class="feuille-corps" id="liste-corps"></div>
-</div>
-
-<!-- BARRE DU BAS -->
-<nav id="nav">
-  <button class="nav-btn actif" id="nav-feed" onclick="aller('feed')"><span class="tourne-icone"><script>document.write(icone('accueil',25))</script></span><span data-i18n="accueil">Accueil</span></button>
-  <button class="nav-btn" id="nav-decouvrir" onclick="aller('decouvrir')"><script>document.write(icone('decouvrir',25))</script><span data-i18n="decouvrir">Découvrir</span></button>
-  <button class="creer" onclick="aller('studio')"><script>document.write(icone('plus',21))</script></button>
-  <button class="nav-btn" id="nav-messages" onclick="aller('messages')"><script>document.write(icone('message',25))</script><span data-i18n="messages">Messages</span></button>
-  <button class="nav-btn" id="nav-profil" onclick="aller('profil')"><script>document.write(icone('profil',25))</script><span data-i18n="profil">Profil</span></button>
-</nav>
 
 <div id="toast"></div>
 </div><script>
-const $=id=>document.getElementById(id);
-const echapper=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const formater=n=>{n=+n||0;if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','')+' M';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+' k';return ''+n};
-
-const SONS=[
- {id:'s1',titre:'Afro Beat Goma',artiste:'Blink Sounds',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
- {id:'s2',titre:'Rumba Moderne',artiste:'Kivu Music',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'},
- {id:'s3',titre:'Danse du Quartier',artiste:'DJ Exauce',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'},
- {id:'s4',titre:'Piano du Soir',artiste:'Hollychrist',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'},
- {id:'s5',titre:'Ambiance Kivu',artiste:'Blink Sounds',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'},
- {id:'s6',titre:'Gospel Flow',artiste:'Chorale Goma',audio:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'}
+var VIDEOS_DEMO=[
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',pseudo:'@blink.officiel',desc:'Bienvenue sur Blink, la plateforme vidéo de l Afrique #Blink #Bunia',son:'Son original · Blink Officiel',likes:128400,commentaires:3210,partages:5400,vues:2100000,verifie:true},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',pseudo:'@goma.vibes',desc:'Goma le soir, quelle ambiance #Goma #Afrique',son:'Afrobeat Mix · DJ Kivu',likes:86400,commentaires:1890,partages:3100,vues:1400000,verifie:true},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',pseudo:'@kinshasa.style',desc:'Le style de Kin ne dort jamais #Kinshasa #Mode',son:'Rumba Moderne · Fally Style',likes:64200,commentaires:1240,partages:2100,vues:980000,verifie:false},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',pseudo:'@bunia.talent',desc:'Les talents de Bunia sont là #Bunia #Talent',son:'Son original · Bunia Talent',likes:45100,commentaires:860,partages:1300,vues:720000,verifie:false},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',pseudo:'@humour.congo',desc:'Quand maman dit on arrive dans 5 minutes #Humour #Congo',son:'Son original · Humour Congo',likes:203500,commentaires:6700,partages:12400,vues:3400000,verifie:true},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',pseudo:'@kivu.explore',desc:'Les routes du Kivu, aventure totale #Kivu #Voyage',son:'Nature Sounds · Kivu Explore',likes:38900,commentaires:720,partages:980,vues:610000,verifie:false},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',pseudo:'@cine.afrique',desc:'Le cinéma africain monte en puissance #Cinema #Afrique',son:'Bande originale · Ciné Afrique',likes:52700,commentaires:1100,partages:1700,vues:890000,verifie:false},
+ {src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',pseudo:'@anim.kids',desc:'Dessin animé pour toute la famille #Animation',son:'Son original · Anim Kids',likes:91400,commentaires:2300,partages:4200,vues:1600000,verifie:true}
 ];
-const CADEAUX=[
- {nom:'Rose',emoji:'🌹',prix:1},{nom:'Coeur',emoji:'❤️',prix:5},
- {nom:'Étoile',emoji:'⭐',prix:10},{nom:'Feu',emoji:'🔥',prix:20},
- {nom:'Couronne',emoji:'👑',prix:100},{nom:'Diamant',emoji:'💎',prix:500},
- {nom:'Voiture',emoji:'🏎️',prix:1000},{nom:'Château',emoji:'🏰',prix:5000}
+var COMMENTAIRES_DEMO=[
+ {pseudo:'@sarah.bunia',texte:'Incroyable, je regarde en boucle',likes:1240},
+ {pseudo:'@david.goma',texte:'Blink va dépasser tout le monde, notez bien',likes:860},
+ {pseudo:'@grace.kin',texte:'La qualité est propre, bravo',likes:512},
+ {pseudo:'@patrick.lubum',texte:'Depuis Lubumbashi, on valide',likes:388},
+ {pseudo:'@estelle.bukavu',texte:'Qui d autre regarde depuis Bukavu ?',likes:274}
 ];
-const FILTRES=[
- {nom:'Normal',css:'none',fond:'linear-gradient(135deg,#888,#333)'},
- {nom:'Vif',css:'saturate(1.7) contrast(1.1)',fond:'linear-gradient(135deg,#ff2e63,#ffb300)'},
- {nom:'Chaud',css:'sepia(.45) saturate(1.3)',fond:'linear-gradient(135deg,#ff8a00,#b34700)'},
- {nom:'Froid',css:'hue-rotate(25deg) saturate(1.2)',fond:'linear-gradient(135deg,#00c6ff,#0072ff)'},
- {nom:'Noir et blanc',css:'grayscale(1) contrast(1.1)',fond:'linear-gradient(135deg,#eee,#111)'},
- {nom:'Rétro',css:'sepia(.7) contrast(.95) brightness(1.05)',fond:'linear-gradient(135deg,#d9a05b,#6b4226)'},
- {nom:'Néon',css:'saturate(2.2) hue-rotate(-18deg)',fond:'linear-gradient(135deg,#7c3aed,#00f5d4)'}
+var CADEAUX=[
+ {nom:'Rose',emoji:'🌹',prix:10},{nom:'Coeur',emoji:'❤️',prix:50},
+ {nom:'Étoile',emoji:'⭐',prix:100},{nom:'Feu',emoji:'🔥',prix:200},
+ {nom:'Couronne',emoji:'👑',prix:500},{nom:'Diamant',emoji:'💎',prix:1000},
+ {nom:'Voiture',emoji:'🚗',prix:5000},{nom:'Lion',emoji:'🦁',prix:10000}
 ];
-const LANGUES=[
- {code:'fr',nom:'Français'},{code:'en',nom:'English'},{code:'sw',nom:'Kiswahili'},
- {code:'ln',nom:'Lingala'},{code:'pt',nom:'Português'},{code:'es',nom:'Español'}
+var PACKS=[
+ {coins:100,prix:'0,10 $'},{coins:500,prix:'0,50 $'},{coins:1000,prix:'1 $'},
+ {coins:5000,prix:'5 $'},{coins:10000,prix:'10 $'},{coins:50000,prix:'50 $'}
 ];
-const TRADUCTIONS={
- fr:{accueil:'Accueil',decouvrir:'Découvrir',messages:'Messages',profil:'Profil',parametres:'Paramètres',langue:'Langue',abonnements:'Abonnements',abonnes:'Abonnés',jaime:"J'aime",modifier:'Modifier le profil',direct:'Passer en direct',coins:'Mes Coins Blink'},
- en:{accueil:'Home',decouvrir:'Discover',messages:'Messages',profil:'Profile',parametres:'Settings',langue:'Language',abonnements:'Following',abonnes:'Followers',jaime:'Likes',modifier:'Edit profile',direct:'Go live',coins:'My Blink Coins'},
- sw:{accueil:'Nyumbani',decouvrir:'Gundua',messages:'Ujumbe',profil:'Wasifu',parametres:'Mipangilio',langue:'Lugha',abonnements:'Ninaowafuata',abonnes:'Wafuasi',jaime:'Nimependa',modifier:'Hariri wasifu',direct:'Anza moja kwa moja',coins:'Coins zangu za Blink'},
- ln:{accueil:'Ndako',decouvrir:'Koluka',messages:'Nsango',profil:'Profil',parametres:'Mipango',langue:'Lokota',abonnements:'Nalandaka',abonnes:'Balandi',jaime:'Nalingi',modifier:'Kobongisa profil',direct:'Kobanda direct',coins:'Coins na ngai Blink'},
- pt:{accueil:'Início',decouvrir:'Descobrir',messages:'Mensagens',profil:'Perfil',parametres:'Definições',langue:'Idioma',abonnements:'A seguir',abonnes:'Seguidores',jaime:'Gostos',modifier:'Editar perfil',direct:'Entrar ao vivo',coins:'Meus Coins Blink'},
- es:{accueil:'Inicio',decouvrir:'Descubrir',messages:'Mensajes',profil:'Perfil',parametres:'Ajustes',langue:'Idioma',abonnements:'Siguiendo',abonnes:'Seguidores',jaime:'Me gusta',modifier:'Editar perfil',direct:'Hacer un directo',coins:'Mis Coins Blink'}
+var FILTRES=[
+ {nom:'Normal',css:'none',fond:'linear-gradient(135deg,#999,#555)'},
+ {nom:'Vif',css:'saturate(1.7) contrast(1.1)',fond:'linear-gradient(135deg,#ff2e63,#f59e0b)'},
+ {nom:'Chaud',css:'sepia(.45) saturate(1.4)',fond:'linear-gradient(135deg,#f59e0b,#dc2626)'},
+ {nom:'Froid',css:'hue-rotate(18deg) saturate(1.2)',fond:'linear-gradient(135deg,#0ea5e9,#7c3aed)'},
+ {nom:'Noir',css:'grayscale(1) contrast(1.15)',fond:'linear-gradient(135deg,#111,#666)'},
+ {nom:'Doux',css:'brightness(1.12) saturate(.85)',fond:'linear-gradient(135deg,#f9a8d4,#a78bfa)'},
+ {nom:'Cinéma',css:'contrast(1.25) saturate(.9) sepia(.2)',fond:'linear-gradient(135deg,#451a03,#111)'}
+];
+var MISSIONS=[
+ {id:'publier',titre:'Publie une vidéo',gain:100,icone:'camera',couleur:'#7c3aed'},
+ {id:'regarder',titre:'Regarde 10 vidéos',gain:50,icone:'lecture',couleur:'#0ea5e9'},
+ {id:'aimer',titre:'Aime 5 vidéos',gain:30,icone:'coeur',couleur:'#ff2e63'},
+ {id:'commenter',titre:'Écris 3 commentaires',gain:40,icone:'bulle',couleur:'#059669'},
+ {id:'partager',titre:'Partage une vidéo',gain:60,icone:'partager',couleur:'#f97316'},
+ {id:'quotidien',titre:'Connexion du jour',gain:25,icone:'etoile',couleur:'#f59e0b'}
+];
+var AIDE=[
+ {q:'Comment publier une vidéo ?',r:'Bouton + en bas, filme ou importe, puis Publier.'},
+ {q:'Comment gagner des coins ?',r:'Missions, cadeaux reçus en live, et vues sur tes vidéos.'},
+ {q:'Comment retirer mon argent ?',r:'Monétisation, Retirer, dès 5 000 coins par Mobile Money.'},
+ {q:'Comment devenir Premium ?',r:'Profil, Blink Coins, Premium, 2 000 coins par mois.'},
+ {q:'Comment bloquer quelqu un ?',r:'Ouvre la conversation et touche le bouton bloquer en haut.'},
+ {q:'Ma vidéo ne se publie pas',r:'Vérifie ta connexion et réessaie avec une vidéo plus courte.'}
+];
+var LANGUES={
+ fr:{accueil:'Accueil',decouvrir:'Découvrir',messages:'Messages',profil:'Profil'},
+ en:{accueil:'Home',decouvrir:'Discover',messages:'Messages',profil:'Profile'},
+ sw:{accueil:'Nyumbani',decouvrir:'Gundua',messages:'Ujumbe',profil:'Wasifu'},
+ ln:{accueil:'Ndako',decouvrir:'Koluka',messages:'Nsango',profil:'Profil'}
 };
-
-const VIDEOS_DEMO=[
- {id:'v1',createur:'danse.kivu',desc:'On danse à Goma #Danse #Afrique #Blink',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',son:'s3',likes:12400,vues:98200},
- {id:'v2',createur:'musique.goma',desc:'Le nouveau son du quartier #Musique #Blink',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',son:'s1',likes:8300,vues:64100},
- {id:'v3',createur:'humour.rdc',desc:'Quand maman appelle #Humour #Afrique',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',son:'s5',likes:21500,vues:187000},
- {id:'v4',createur:'hollychrist.officiel',desc:'Bienvenue sur Blink, notre application #Blink',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',son:'s4',likes:5600,vues:42300},
- {id:'v5',createur:'danse.kivu',desc:'Défi danse, à vous de jouer #Danse #Blink',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',son:'s3',likes:9800,vues:77500},
- {id:'v6',createur:'voyage.kivu',desc:'Le lac Kivu au matin #Afrique',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',son:'s2',likes:15200,vues:120400}
-];
-const CREATEURS={
- 'hollychrist.officiel':{nom:'Hollychrist',avatar:'https://i.pravatar.cc/150?img=12',abonnes:12800},
- 'danse.kivu':{nom:'Danse Kivu',avatar:'https://i.pravatar.cc/150?img=32',abonnes:84500},
- 'musique.goma':{nom:'Musique Goma',avatar:'https://i.pravatar.cc/150?img=45',abonnes:39200},
- 'humour.rdc':{nom:'Humour RDC',avatar:'https://i.pravatar.cc/150?img=53',abonnes:156000},
- 'voyage.kivu':{nom:'Voyage Kivu',avatar:'https://i.pravatar.cc/150?img=68',abonnes:61800}
-};
-
-let etat={
- profil:{nom:'Hollychrist',pseudo:'hollychrist.officiel',bio:'Créateur de Blink\nGoma, RDC',lien:'',avatar:'https://i.pravatar.cc/150?img=12',email:''},
- coins:250,
- videos:[],brouillons:[],commentaires:{},likes:[],favoris:[],suivis:['danse.kivu'],
- conversations:{},notifications:[],historiqueArgent:[],cadeauxRecus:0,
- bloques:[],pasInteresse:[],historique:[],telechargements:[],
- reglages:{langue:'fr',modeClair:false,prive:false,notifJaime:true,notifCommentaires:true,notifAbonnes:true,notifCadeaux:true,notifMessages:true,economiseur:false,qualite:'Auto',lectureAuto:true,sonDefaut:true,quiCommente:'Tout le monde',quiMessage:'Tout le monde',quiSon:'Tout le monde',autoriserCommentaires:true,autoriserDuo:true,autoriserTelechargement:true,doubleVerification:false},
- connecte:true
-};
-try{
- const sauvegarde=JSON.parse(localStorage.getItem('blink_v4')||'null');
- if(sauvegarde){etat=Object.assign(etat,sauvegarde);etat.reglages=Object.assign({},etat.reglages,sauvegarde.reglages||{});etat.profil=Object.assign({},etat.profil,sauvegarde.profil||{});}
-}catch(e){}
+var NOMS_LANGUES={fr:'Français',en:'English',sw:'Kiswahili',ln:'Lingala'};
+  </script><script>
+function etatDefaut(){
+ return {
+  pseudo:'@invite',bio:'Bienvenue sur mon Blink',lien:'',photo:'',
+  email:'',tel:'',mdp:'',connecte:false,invite:true,
+  fondateur:false,premium:false,premiumJusqua:0,
+  coins:250,historique:[{texte:'Bonus de bienvenue',montant:250,date:Date.now()}],
+  videos:[],aimees:{},favoris:{},suivis:{},bloques:{},
+  commentaires:{},commentairesAimes:{},reponses:{},epingles:{},
+  conversations:{},notifications:[],missionsFaites:{},
+  compteurs:{vues:0,likes:0,commentaires:0,partages:0,publications:0},
+  reglages:{sombre:true,notifications:true,autoplay:true,data:false,prive:false,commentaires:true,duos:true,telechargements:true,messages:true,doubleAuth:false,alertes:true,langue:'fr'},
+  sonsFavoris:{}
+ };
+}
+var S;
+try{S=JSON.parse(localStorage.getItem('blink_v1'))||etatDefaut();}
+catch(e){S=etatDefaut();}
+var def=etatDefaut();
+for(var k in def){if(S[k]===undefined)S[k]=def[k];}
+for(var k2 in def.reglages){if(S.reglages[k2]===undefined)S.reglages[k2]=def.reglages[k2];}
 function sauver(){
- try{localStorage.setItem('blink_v4',JSON.stringify(etat));}
- catch(e){toast('Mémoire pleine : vidéo gardée pour cette session seulement');}
+ try{localStorage.setItem('blink_v1',JSON.stringify(S));}catch(e){}
 }
-function toutesVideos(){return etat.videos.concat(VIDEOS_DEMO);}
-function videoParId(id){return toutesVideos().find(v=>v.id===id);}
-function sonParId(id){return SONS.find(s=>s.id===id)||SONS[0];}
-function createurDe(pseudo){
- if(pseudo===etat.profil.pseudo)return{nom:etat.profil.nom,avatar:etat.profil.avatar,abonnes:12800};
- return CREATEURS[pseudo]||{nom:pseudo,avatar:'https://i.pravatar.cc/150?u='+encodeURIComponent(pseudo),abonnes:0};
+function estFondateur(pseudo){
+ return pseudo==='@exauce.maleme'||(S.fondateur&&pseudo===S.pseudo);
 }
-let toastTimer=null;
-function toast(message){
- const t=$('toast');t.textContent=message;t.classList.add('visible');
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),2600);
+function estVerifie(pseudo,video){
+ if(estFondateur(pseudo))return true;
+ if(video&&video.verifie)return true;
+ if(pseudo===S.pseudo&&S.premium&&S.premiumJusqua>Date.now())return true;
+ return false;
 }
-function notifier(texte,type){
- const cle={jaime:'notifJaime',commentaire:'notifCommentaires',abonne:'notifAbonnes',cadeau:'notifCadeaux',message:'notifMessages'}[type];
- if(cle&&!etat.reglages[cle])return;
- etat.notifications.unshift({id:'n'+Date.now(),texte:texte,lu:false,date:Date.now()});
- sauver();majPointNotif();
+function badges(pseudo,video){
+ var h='';
+ if(estFondateur(pseudo))h+='<span class="badge-fondateur">'+icone('couronne',12)+'</span>';
+ if(estVerifie(pseudo,video))h+='<span class="badge-verifie">✓</span>';
+ return h;
 }
-function majPointNotif(){
- const nonLues=etat.notifications.some(n=>!n.lu);
- $('point-notif').style.display=nonLues?'block':'none';
+function etiquetteFondateur(pseudo){
+ if(!estFondateur(pseudo))return '';
+ return '<span class="etiquette-fondateur">'+icone('couronne',13)+' Fondateur de Blink</span>';
 }
-   </script><script>
-let ecranActuel='feed',modeFeed='pourtoi',videoActuelle=null,observateur=null;
+function initiale(pseudo){
+ return (pseudo||'?').replace('@','').charAt(0).toUpperCase()||'?';
+}
+function avatarHTML(pseudo,photo){
+ if(photo)return '<div class="avatar-lettre"><img src="'+photo+'"></div>';
+ if(pseudo===S.pseudo&&S.photo)return '<div class="avatar-lettre"><img src="'+S.photo+'"></div>';
+ return '<div class="avatar-lettre">'+initiale(pseudo)+'</div>';
+}
+function formater(n){
+ n=Number(n)||0;
+ if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','').replace('.',',')+' M';
+ if(n>=1000)return (n/1000).toFixed(1).replace('.0','').replace('.',',')+' k';
+ return ''+n;
+}
+function echapper(t){
+ return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function avecHashtags(t){
+ return echapper(t).replace(/#([\wÀ-ÿ]+)/g,'<span class="hashtag">#$1</span>');
+}
+function toast(msg){
+ var t=document.getElementById('toast');
+ t.textContent=msg;t.classList.add('visible');
+ clearTimeout(toast._t);
+ toast._t=setTimeout(function(){t.classList.remove('visible');},2600);
+}
+function notifier(texte){
+ S.notifications.unshift({texte:texte,date:Date.now(),lu:false});
+ if(S.notifications.length>60)S.notifications.length=60;
+ sauver();majBadgesNav();
+}
+function ajouterCoins(montant,texte){
+ S.coins<script>
+var ecranActuel='feed';
+var modeFeed='pourtoi';
+var videosFeed=[];
+var indexActuel=0;
+var videoOuverte=null;
+var profilOuvert=null;
+var ongletProfilActuel='videos';
+var sonOuvert=null;
+var chatOuvert=null;
+var filtreDecouvrir='Tout';
 
 function aller(ecran){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- $('screen-'+ecran).classList.add('active');
+ var ecrans=document.querySelectorAll('.screen');
+ for(var i=0;i<ecrans.length;i++)ecrans[i].classList.remove('active');
+ var cible=document.getElementById('screen-'+ecran);
+ if(cible)cible.classList.add('active');
  ecranActuel=ecran;
- ['feed','decouvrir','messages','profil'].forEach(n=>{
-  const b=$('nav-'+n);if(b)b.classList.toggle('actif',n===ecran);
- });
- $('nav').classList.toggle('cache',['studio','publication','direct','chat'].includes(ecran));
- if(ecran!=='feed')pauseToutesVideos();
- if(ecran==='feed')reprendreVideoVisible();
- if(ecran==='decouvrir')rendreDecouvrir();
- if(ecran==='profil')rendreProfil();
- if(ecran==='messages')rendreConversations();
- if(ecran==='notifications')rendreNotifications();
- if(ecran==='monetisation')rendreMonetisation();
- if(ecran==='langue')rendreLangues();
- if(ecran==='studio')preparerStudio();
+ var nav=document.getElementById('nav');
+ nav.classList.toggle('cache',ecran==='auth'||ecran==='chat');
+ var boutons=['feed','decouvrir','messages','profil'];
+ for(var j=0;j<boutons.length;j++){
+  var b=document.getElementById('nav-'+boutons[j]);
+  if(b)b.classList.toggle('actif',boutons[j]===ecran||(boutons[j]==='profil'&&ecran==='parametres'));
+ }
+ if(ecran!=='feed')pauseToutes();
+ else jouerCourante();
+ if(ecran==='decouvrir')afficherDecouvrir();
+ if(ecran==='messages')afficherConversations();
+ if(ecran==='notifications')afficherNotifications();
+ if(ecran==='monetisation')afficherMonetisation();
+ if(ecran==='premium')afficherPremium();
+ if(ecran==='recharge')afficherPacks();
+ if(ecran==='confidentialite')afficherBloques();
+ if(ecran==='aide')afficherAide();
+ if(ecran==='parametres')majReglages();
+ if(ecran==='modifier')remplirModifier();
+ if(ecran==='compte')remplirCompte();
+ fermerFeuilles();
 }
-function pauseToutesVideos(){document.querySelectorAll('#feed video').forEach(v=>v.pause());}
+function pauseToutes(){
+ var vids=document.querySelectorAll('#feed video');
+ for(var i=0;i<vids.length;i++)vids[i].pause();
+}
+function jouerCourante(){
+ var items=document.querySelectorAll('.video-item');
+ if(items[indexActuel]){
+  var v=items[indexActuel].querySelector('video');
+  if(v&&S.reglages.autoplay)v.play().catch(function(){});
+ }
+}
+function toutesVideos(){
+ var miennes=S.videos.map(function(v,i){
+  return {src:v.src,pseudo:S.pseudo,desc:v.desc,son:v.son||'Son original · '+S.pseudo,
+   likes:v.likes||0,commentaires:0,partages:v.partages||0,vues:v.vues||0,
+   prive:v.prive,texte:v.texte||'',sticker:v.sticker||'',filtre:v.filtre||'none',
+   mienne:true,index:i,id:'m'+i};
+ });
+ var demo=VIDEOS_DEMO.map(function(v,i){
+  var c={};for(var k in v)c[k]=v[k];
+  c.id='d'+i;return c;
+ });
+ return miennes.concat(demo);
+}
 function changerFeed(mode){
  modeFeed=mode;
- $('onglet-suivis').classList.toggle('actif',mode==='suivis');
- $('onglet-pourtoi').classList.toggle('actif',mode==='pourtoi');
- rendreFeed();
+ document.getElementById('onglet-pourtoi').classList.toggle('actif',mode==='pourtoi');
+ document.getElementById('onglet-suivis').classList.toggle('actif',mode==='suivis');
+ construireFeed();
 }
-function videosFeed(){
- let liste=toutesVideos().filter(v=>!etat.pasInteresse.includes(v.id)&&!etat.bloques.includes(v.createur));
- if(modeFeed==='suivis')liste=liste.filter(v=>etat.suivis.includes(v.createur)||v.createur===etat.profil.pseudo);
- return liste;
-}
-function rendreFeed(){
- const feed=$('feed');const liste=videosFeed();
- if(!liste.length){
-  feed.innerHTML='<div class="vide" style="padding-top:45vh">Aucune vidéo ici pour le moment.<br>Suis des créateurs ou publie la tienne avec le bouton +.</div>';
+function construireFeed(){
+ var toutes=toutesVideos().filter(function(v){return !v.prive&&!S.bloques[v.pseudo];});
+ if(modeFeed==='suivis'){
+  videosFeed=toutes.filter(function(v){return S.suivis[v.pseudo]||v.mienne;});
+ }else{
+  videosFeed=toutes.slice().sort(function(a,b){
+   var sa=(a.likes||0)+(S.premium&&a.mienne?50000:0);
+   var sb=(b.likes||0)+(S.premium&&b.mienne?50000:0);
+   return sb-sa;
+  });
+ }
+ var feed=document.getElementById('feed');
+ if(!videosFeed.length){
+  feed.innerHTML='<div class="vide" style="padding-top:45%">Personne ici pour le moment.<br>Suis des créateurs dans Découvrir.</div>';
   return;
  }
- feed.innerHTML=liste.map(v=>{
-  const c=createurDe(v.createur),son=sonParId(v.son);
-  const aime=etat.likes.includes(v.id);
-  const nbCommentaires=(etat.commentaires[v.id]||[]).length;
-  const suivi=etat.suivis.includes(v.createur)||v.createur===etat.profil.pseudo;
-  return '<article class="video-item" data-id="'+v.id+'">'
-  +'<video src="'+v.src+'" loop playsinline '+(etat.reglages.economiseur?'preload="metadata"':'preload="auto"')+' style="filter:'+(v.filtre||'none')+'"></video>'
-  +'<div class="chargement"><span></span></div>'
-  +'<div class="pause-icone">'+icone('lecture',74)+'</div>'
-  +'<div class="infos-video"><div class="pseudo">@'+echapper(v.createur)+'</div>'
-  +'<div class="desc">'+echapper(v.desc)+'</div>'
-  +'<button class="son-ligne" onclick="ouvrirSon(\''+son.id+'\')">'+icone('musique',16)+'<span style="overflow:hidden"><span class="son-texte">'+echapper(son.titre)+' - '+echapper(son.artiste)+' &nbsp;&nbsp; '+echapper(son.titre)+' - '+echapper(son.artiste)+'</span></span></button></div>'
-  +'<div class="actions">'
-  +'<div class="avatar-action"><img src="'+c.avatar+'" alt="" onclick="voirCreateur(\''+v.createur+'\')">'
-  +(suivi?'':'<button class="plus" onclick="suivre(\''+v.createur+'\')">+</button>')+'</div>'
-  +'<button class="action '+(aime?'aime':'')+'" onclick="aimer(\''+v.id+'\',this)">'+icone('coeur',34)+'<span>'+formater(v.likes+(aime?1:0))+'</span></button>'
-  +'<button class="action" onclick="ouvrirCommentaires(\''+v.id+'\')">'+icone('message',32)+'<span>'+formater(nbCommentaires)+'</span></button>'
-  +'<button class="action" onclick="ouvrirCadeaux(\''+v.id+'\')">'+icone('cadeau',31)+'<span>Offrir</span></button>'
-  +'<button class="action" onclick="partagerVideo(\''+v.id+'\')">'+icone('partage',30)+'<span>'+formater(v.partages||0)+'</span></button>'
-  +'<button class="action" onclick="ouvrirMenuVideo(\''+v.id+'\')">'+icone('points',28)+'</button>'
-  +'<button class="disque" onclick="ouvrirSon(\''+son.id+'\')" aria-label="Son"></button>'
-  +'</div><div class="progres"><i></i></div></article>';
- }).join('');
- brancherVideos();
+ feed.innerHTML=videosFeed.map(function(v,i){return videoHTML(v,i);}).join('');
+ indexActuel=0;
+ brancherFeed();
 }
-function brancherVideos(){
- if(observateur)observateur.disconnect();
- observateur=new IntersectionObserver(entrees=>{
-  entrees.forEach(e=>{
-   const video=e.target.querySelector('video');
-   if(e.intersectionRatio>0.65){
-    videoActuelle=e.target;
-    const id=e.target.dataset.id;
-    if(!etat.historique.includes(id)){etat.historique.unshift(id);sauver();}
-    if(ecranActuel==='feed'&&etat.reglages.lectureAuto)lancerVideo(video);
-   }else{video.pause();}
-  });
- },{root:$('feed'),threshold:[0.65]});
- document.querySelectorAll('.video-item').forEach(item=>{
-  observateur.observe(item);
-  const video=item.querySelector('video');
-  const chargement=item.querySelector('.chargement');
-  const pauseIcone=item.querySelector('.pause-icone');
-  const barre=item.querySelector('.progres i');
-  video.addEventListener('waiting',()=>chargement.style.display='flex');
-  video.addEventListener('canplay',()=>chargement.style.display='none');
-  video.addEventListener('playing',()=>{chargement.style.display='none';pauseIcone.classList.remove('visible');});
-  video.addEventListener('timeupdate',()=>{if(video.duration)barre.style.width=(video.currentTime/video.duration*100)+'%';});
-  let dernierToucher=0;
-  video.addEventListener('click',()=>{
-   const maintenant=Date.now();
-   if(maintenant-dernierToucher<320){
-    const id=item.dataset.id;
-    if(!etat.likes.includes(id))aimer(id,item.querySelector('.action'));
-    pauseIcone.innerHTML='<span style="color:var(--rose)">'+icone('coeur',88)+'</span>';
-    pauseIcone.classList.add('visible');
-    setTimeout(()=>{pauseIcone.classList.remove('visible');pauseIcone.innerHTML=icone('lecture',74);},650);
-    dernierToucher=0;return;
+</script><script>
+function commentairesDe(v){
+ var base=COMMENTAIRES_DEMO.map(function(c,i){
+  return {pseudo:c.pseudo,texte:c.texte,likes:c.likes,id:'demo'+i};
+ });
+ return base.concat(S.commentaires[v.id]||[]);
+}
+function videoHTML(v,i){
+ var aime=!!S.aimees[v.id];
+ var fav=!!S.favoris[v.id];
+ var nbCom=commentairesDe(v).length;
+ var suit=!!S.suivis[v.pseudo];
+ var filtre=v.filtre&&v.filtre!=='none'?' style="filter:'+v.filtre+'"':'';
+ var h='<div class="video-item" data-index="'+i+'">';
+ h+='<video src="'+v.src+'" loop playsinline preload="metadata"'+filtre+'></video>';
+ h+='<div class="chargement"><span></span></div>';
+ h+='<div class="pause-icone">'+icone('lecture',74)+'</div>';
+ if(v.texte)h+='<div class="texte-sur-video">'+echapper(v.texte)+'</div>';
+ if(v.sticker)h+='<div class="sticker-sur-video">'+v.sticker+'</div>';
+ h+='<div class="infos-video">';
+ h+='<div class="pseudo" onclick="ouvrirProfil(\''+v.pseudo+'\')">'+echapper(v.pseudo)+badges(v.pseudo,v)+'</div>';
+ h+='<div class="desc">'+avecHashtags(v.desc)+'</div>';
+ h+='<button class="son-ligne" onclick="ouvrirSon(\''+echapper(v.son)+'\')">'+icone('musique',16)+'<span class="son-texte">'+echapper(v.son)+' · '+echapper(v.son)+'</span></button>';
+ h+='</div>';
+ h+='<div class="actions">';
+ h+='<div class="avatar-action" onclick="ouvrirProfil(\''+v.pseudo+'\')">'+avatarHTML(v.pseudo);
+ if(!v.mienne&&!suit)h+='<span class="plus" onclick="event.stopPropagation();suivre(\''+v.pseudo+'\')">+</span>';
+ h+='</div>';
+ h+='<button class="action'+(aime?' aime':'')+'" onclick="aimer(\''+v.id+'\',this)">'+icone('coeur',34)+'<span>'+formater(v.likes+(aime?1:0))+'</span></button>';
+ h+='<button class="action" onclick="ouvrirCommentaires(\''+v.id+'\')">'+icone('bulle',32)+'<span>'+formater(nbCom)+'</span></button>';
+ h+='<button class="action" onclick="favori(\''+v.id+'\',this)">'+icone('marque',30)+'<span>'+(fav?'Sauvé':'Favori')+'</span></button>';
+ h+='<button class="action" onclick="ouvrirPartage(\''+v.id+'\')">'+icone('partager',31)+'<span>'+formater(v.partages)+'</span></button>';
+ h+='<button class="action" onclick="ouvrirOptions(\''+v.id+'\')">'+icone('points',26)+'</button>';
+ h+='<div class="disque" onclick="ouvrirSon(\''+echapper(v.son)+'\')">'+initiale(v.pseudo)+'</div>';
+ h+='</div>';
+ h+='<div class="progres"><i></i></div>';
+ h+='</div>';
+ return h;
+}
+function brancherFeed(){
+ var feed=document.getElementById('feed');
+ var items=feed.querySelectorAll('.video-item');
+ var obs=new IntersectionObserver(function(entrees){
+  entrees.forEach(function(e){
+   var v=e.target.querySelector('video');
+   var i=Number(e.target.getAttribute('data-index'));
+   if(e.isIntersecting&&e.intersectionRatio>0.65){
+    indexActuel=i;
+    if(S.reglages.autoplay)v.play().catch(function(){});
+    compterVue(videosFeed[i]);
+   }else{
+    v.pause();
    }
-   dernierToucher=maintenant;
-   setTimeout(()=>{
-    if(!dernierToucher||Date.now()-dernierToucher<300)return;
-    if(video.paused){lancerVideo(video);pauseIcone.classList.remove('visible');}
-    else{video.pause();pauseIcone.innerHTML=icone('lecture',74);pauseIcone.classList.add('visible');}
-   },330);
+  });
+ },{root:feed,threshold:[0.65]});
+ items.forEach(function(item){
+  obs.observe(item);
+  var v=item.querySelector('video');
+  var charge=item.querySelector('.chargement');
+  var barre=item.querySelector('.progres i');
+  v.addEventListener('playing',function(){charge.style.display='none';});
+  v.addEventListener('waiting',function(){charge.style.display='flex';});
+  v.addEventListener('timeupdate',function(){
+   if(v.duration)barre.style.width=(v.currentTime/v.duration*100)+'%';
+  });
+  var dernierTap=0;
+  item.addEventListener('click',function(ev){
+   if(ev.target.closest('button')||ev.target.closest('.actions')||ev.target.closest('.pseudo'))return;
+   var maintenant=Date.now();
+   if(maintenant-dernierTap<300){
+    var id=videosFeed[Number(item.getAttribute('data-index'))].id;
+    if(!S.aimees[id])aimer(id,item.querySelector('.action'));
+    coeurVolant(item);
+   }else{
+    setTimeout(function(){
+     if(Date.now()-dernierTap>=300){
+      var pause=item.querySelector('.pause-icone');
+      if(v.paused){v.play().catch(function(){});pause.classList.remove('visible');}
+      else{v.pause();pause.classList.add('visible');}
+     }
+    },310);
+   }
+   dernierTap=maintenant;
   });
  });
 }
-function lancerVideo(video){
- video.muted=!etat.reglages.sonDefaut;
- const p=video.play();
- if(p)p.catch(()=>{video.muted=true;video.play().catch(()=>{});});
+function coeurVolant(item){
+ var c=document.createElement('div');
+ c.innerHTML=icone('coeur',96);
+ c.style.cssText='position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.4);color:#ff2e63;z-index:7;pointer-events:none;transition:.45s;filter:drop-shadow(0 4px 16px #000)';
+ c.querySelector('path').setAttribute('fill','#ff2e63');
+ item.appendChild(c);
+ requestAnimationFrame(function(){c.style.transform='translate(-50%,-50%) scale(1.15)';c.style.opacity='0';});
+ setTimeout(function(){c.remove();},500);
 }
-function reprendreVideoVisible(){
- if(videoActuelle)lancerVideo(videoActuelle.querySelector('video'));
+var vuesComptees={};
+function compterVue(v){
+ if(!v||vuesComptees[v.id])return;
+ vuesComptees[v.id]=true;
+ S.compteurs.vues++;
+ if(v.mienne&&S.videos[v.index])S.videos[v.index].vues=(S.videos[v.index].vues||0)+1;
+ sauver();verifierMissions();
+}
+          </script><script>
+function trouverVideo(id){
+ var toutes=toutesVideos();
+ for(var i=0;i<toutes.length;i++)if(toutes[i].id===id)return toutes[i];
+ return null;
 }
 function aimer(id,bouton){
- const i=etat.likes.indexOf(id);
- if(i>=0)etat.likes.splice(i,1);else etat.likes.push(id);
- sauver();
- const v=videoParId(id);const aime=etat.likes.includes(id);
- if(bouton){bouton.classList.toggle('aime',aime);const s=bouton.querySelector('span');if(s&&v)s.textContent=formater(v.likes+(aime?1:0));}
+ if(S.aimees[id])delete S.aimees[id];
+ else{
+  S.aimees[id]=true;
+  S.compteurs.likes++;
+  var v=trouverVideo(id);
+  if(v&&!v.mienne)notifier('Tu as aimé la vidéo de '+v.pseudo);
+ }
+ sauver();verifierMissions();
+ construireFeed();
+ var feed=document.getElementById('feed');
+ feed.scrollTop=indexActuel*feed.clientHeight;
+ jouerCourante();
+}
+function favori(id,bouton){
+ if(S.favoris[id]){delete S.favoris[id];toast('Retiré des favoris');}
+ else{S.favoris[id]=true;toast('Ajouté aux favoris');}
+ sauver();construireFeed();
+ var feed=document.getElementById('feed');
+ feed.scrollTop=indexActuel*feed.clientHeight;
+ jouerCourante();
 }
 function suivre(pseudo){
- if(pseudo===etat.profil.pseudo)return;
- const i=etat.suivis.indexOf(pseudo);
- if(i>=0){etat.suivis.splice(i,1);toast('Tu ne suis plus @'+pseudo);}
- else{etat.suivis.push(pseudo);toast('Tu suis @'+pseudo);notifier('Tu suis maintenant @'+pseudo,'abonne');}
- sauver();rendreFeed();
+ if(pseudo===S.pseudo)return;
+ if(S.suivis[pseudo]){delete S.suivis[pseudo];toast('Tu ne suis plus '+pseudo);}
+ else{S.suivis[pseudo]=true;toast('Tu suis '+pseudo);notifier('Tu suis maintenant '+pseudo);}
+ sauver();
+ if(ecranActuel==='feed'){construireFeed();var f=document.getElementById('feed');f.scrollTop=indexActuel*f.clientHeight;jouerCourante();}
+ if(ecranActuel==='profil')afficherProfil(profilOuvert||S.pseudo);
+ if(ecranActuel==='decouvrir')afficherDecouvrir();
 }
-function voirCreateur(pseudo){
- if(pseudo===etat.profil.pseudo){aller('profil');return;}
- const c=createurDe(pseudo);const sesVideos=toutesVideos().filter(v=>v.createur===pseudo);
- ouvrirFeuille('liste');$('liste-titre').textContent='@'+pseudo;
- $('liste-corps').innerHTML='<div style="text-align:center;padding:8px 0 16px"><img src="'+c.avatar+'" style="width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--violet)"><div style="font-weight:800;font-size:17px;margin-top:8px">'+echapper(c.nom)+'</div><div style="color:var(--gris);font-size:13px;margin:4px 0 13px">'+formater(c.abonnes)+' abonnés</div>'
- +'<div style="display:flex;gap:8px;justify-content:center"><button class="btn '+(etat.suivis.includes(pseudo)?'gris':'rose')+'" onclick="suivre(\''+pseudo+'\');voirCreateur(\''+pseudo+'\')">'+(etat.suivis.includes(pseudo)?'Suivi':'Suivre')+'</button>'
- +'<button class="btn gris" onclick="fermerFeuilles();ouvrirChat(\''+pseudo+'\')">Message</button></div></div>'
- +'<div class="grille">'+sesVideos.map(v=>tuileHTML(v)).join('')+'</div>';
-}
-function tuileHTML(v){
- return '<button class="tuile" onclick="regarderVideo(\''+v.id+'\')"><video src="'+v.src+'" muted playsinline preload="metadata"></video><span class="vues">'+icone('lecture',14)+formater(v.vues||0)+'</span></button>';
-}
-function regarderVideo(id){
- fermerFeuilles();modeFeed='pourtoi';
- $('onglet-suivis').classList.remove('actif');$('onglet-pourtoi').classList.add('actif');
- rendreFeed();aller('feed');
- setTimeout(()=>{
-  const item=document.querySelector('.video-item[data-id="'+id+'"]');
-  if(item)item.scrollIntoView({behavior:'instant'});
- },60);
-}
-function ouvrirFeuille(nom){
- $('voile').classList.add('ouvert');
- document.querySelectorAll('.feuille').forEach(f=>f.classList.remove('ouvert'));
- $('feuille-'+nom).classList.add('ouvert');
+function ouvrirFeuille(id){
+ document.getElementById('voile').classList.add('ouvert');
+ document.getElementById(id).classList.add('ouvert');
 }
 function fermerFeuilles(){
- $('voile').classList.remove('ouvert');
- document.querySelectorAll('.feuille').forEach(f=>f.classList.remove('ouvert'));
- const audio=$('audio-son');if(audio)audio.pause();
+ var v=document.getElementById('voile');
+ if(v)v.classList.remove('ouvert');
+ var f=document.querySelectorAll('.feuille');
+ for(var i=0;i<f.length;i++)f[i].classList.remove('ouvert');
 }
-      </script><script>
-let videoCommentaires=null,videoCadeau=null;
-
-function commentairesDe(id){
- if(!etat.commentaires[id]){
-  etat.commentaires[id]=[
-   {id:'c1'+id,pseudo:'danse.kivu',texte:'Incroyable, on veut la suite',likes:342,epingle:false},
-   {id:'c2'+id,pseudo:'musique.goma',texte:'Le son est trop fort',likes:128,epingle:false},
-   {id:'c3'+id,pseudo:'voyage.kivu',texte:'Goma représente',likes:86,epingle:false}
-  ];
-  sauver();
- }
- return etat.commentaires[id];
-}
-function ouvrirCommentaires(id){
- videoCommentaires=id;
- const liste=commentairesDe(id).slice().sort((a,b)=>(b.epingle-a.epingle)||(b.likes-a.likes));
- const v=videoParId(id);
- $('commentaires-titre').textContent=liste.length+' commentaire'+(liste.length>1?'s':'');
- $('liste-commentaires').innerHTML=liste.length?liste.map(co=>{
-  const c=createurDe(co.pseudo);const mien=co.pseudo===etat.profil.pseudo;
-  return '<div class="commentaire"><img src="'+c.avatar+'" alt=""><div style="flex:1">'
-  +(co.epingle?'<div class="epingle">'+icone('epingle',13)+'Épinglé par le créateur</div>':'')
-  +'<div class="co-pseudo">@'+echapper(co.pseudo)+'</div><div class="co-texte">'+echapper(co.texte)+'</div>'
-  +'<div class="co-actions"><button onclick="aimerCommentaire(\''+co.id+'\')">'+icone('coeur',16)+formater(co.likes)+'</button>'
-  +'<button onclick="repondreCommentaire(\''+co.pseudo+'\')">Répondre</button>'
-  +((v&&v.createur===etat.profil.pseudo)?'<button onclick="epinglerCommentaire(\''+co.id+'\')">'+(co.epingle?'Désépingler':'Épingler')+'</button>':'')
-  +(mien?'<button onclick="supprimerCommentaire(\''+co.id+'\')">Supprimer</button>':'')
-  +'</div></div></div>';
- }).join(''):'<div class="vide">Sois le premier à commenter.</div>';
- ouvrirFeuille('commentaires');
-}
-function envoyerCommentaire(){
- const champ=$('champ-commentaire');const texte=champ.value.trim();
- if(!texte||!videoCommentaires)return;
- if(!etat.reglages.autoriserCommentaires){toast('Les commentaires sont fermés dans tes réglages');return;}
- commentairesDe(videoCommentaires).unshift({id:'c'+Date.now(),pseudo:etat.profil.pseudo,texte:texte,likes:0,epingle:false});
- champ.value='';sauver();ouvrirCommentaires(videoCommentaires);rendreFeed();
-}
-function aimerCommentaire(cid){
- const co=commentairesDe(videoCommentaires).find(c=>c.id===cid);
- if(co){co.likes++;sauver();ouvrirCommentaires(videoCommentaires);}
-}
-function repondreCommentaire(pseudo){
- $('champ-commentaire').value='@'+pseudo+' ';$('champ-commentaire').focus();
-}
-function epinglerCommentaire(cid){
- commentairesDe(videoCommentaires).forEach(c=>{if(c.id===cid)c.epingle=!c.epingle;else c.epingle=false;});
- sauver();ouvrirCommentaires(videoCommentaires);
-}
-function supprimerCommentaire(cid){
- etat.commentaires[videoCommentaires]=commentairesDe(videoCommentaires).filter(c=>c.id!==cid);
- sauver();ouvrirCommentaires(videoCommentaires);rendreFeed();
-}
-
-function ouvrirCadeaux(id){
- videoCadeau=id;
- $('cadeaux-solde').textContent='Solde : '+formater(etat.coins)+' Coins';
- $('grille-cadeaux').innerHTML=CADEAUX.map((g,i)=>
-  '<button class="cadeau" onclick="offrirCadeau('+i+')"><span>'+g.emoji+'</span>'+g.nom+'<br><small>'+formater(g.prix)+' Coins</small></button>'
- ).join('');
- ouvrirFeuille('cadeaux');
-}
-function offrirCadeau(i){
- const g=CADEAUX[i];
- if(etat.coins<g.prix){toast('Coins insuffisants, recharge dans Monétisation');return;}
- etat.coins-=g.prix;
- const v=videoCadeau?videoParId(videoCadeau):null;
- const pourMoi=!v||v.createur===etat.profil.pseudo;
- if(pourMoi){
-  etat.cadeauxRecus+=g.prix;
-  etat.historiqueArgent.unshift({texte:'Cadeau reçu : '+g.nom,montant:g.prix,date:Date.now()});
- }
- etat.historiqueArgent.unshift({texte:'Cadeau offert : '+g.nom,montant:-g.prix,date:Date.now()});
- sauver();fermerFeuilles();
- toast(g.emoji+' '+g.nom+' envoyé'+(v?' à @'+v.createur:' dans le direct'));
- notifier('Cadeau '+g.nom+' de '+g.prix+' Coins','cadeau');
- if(ecranActuel==='profil')rendreProfil();
-}
-
-function partagerVideo(id){
- const v=videoParId(id);if(!v)return;
- v.partages=(v.partages||0)+1;sauver();
- const lien=location.href.split('#')[0]+'#video-'+id;
- ouvrirFeuille('menu');$('menu-corps').previousElementSibling.querySelector('span').textContent='Partager';
- $('menu-corps').innerHTML=
-  ligneMenu('lien','Copier le lien',"copierTexte('"+lien+"')")
- +ligneMenu('message','Partager sur WhatsApp',"window.open('https://wa.me/?text="+encodeURIComponent('Regarde cette vidéo sur Blink : '+lien)+"','_blank')")
- +ligneMenu('favori',etat.favoris.includes(id)?'Retirer des favoris':'Ajouter aux favoris',"basculerFavori('"+id+"')")
- +ligneMenu('telecharger','Télécharger la vidéo',"telechargerVideo('"+id+"')")
- +ligneMenu('profil','Voir le créateur',"fermerFeuilles();voirCreateur('"+v.createur+"')");
-}
-function ligneMenu(iconeNom,texte,action,rouge){
- return '<button class="menu-ligne" '+(rouge?'style="color:var(--rose)"':'')+' onclick="'+action+'">'+icone(iconeNom,23)+texte+'</button>';
-}
-function copierTexte(texte){
- if(navigator.clipboard)navigator.clipboard.writeText(texte).then(()=>toast('Lien copié'));
- else toast(texte);
- fermerFeuilles();
-}
-function basculerFavori(id){
- const i=etat.favoris.indexOf(id);
- if(i>=0){etat.favoris.splice(i,1);toast('Retiré des favoris');}
- else{etat.favoris.push(id);toast('Ajouté aux favoris');}
- sauver();fermerFeuilles();
-}
-function telechargerVideo(id){
- const v=videoParId(id);if(!v)return;
- if(!etat.reglages.autoriserTelechargement&&v.createur===etat.profil.pseudo){toast('Téléchargement fermé dans tes réglages');return;}
- if(!etat.telechargements.includes(id))etat.telechargements.push(id);
- sauver();
- const a=document.createElement('a');a.href=v.src;a.download='blink-'+id+'.mp4';a.target='_blank';
- document.body.appendChild(a);a.click();a.remove();
- fermerFeuilles();toast('Téléchargement lancé');
-}
-function ouvrirMenuVideo(id){
- const v=videoParId(id);if(!v)return;
- const mienne=v.createur===etat.profil.pseudo;
- ouvrirFeuille('menu');$('menu-corps').previousElementSibling.querySelector('span').textContent='Options';
- $('menu-corps').innerHTML=
-  ligneMenu('favori',etat.favoris.includes(id)?'Retirer des favoris':'Ajouter aux favoris',"basculerFavori('"+id+"')")
- +ligneMenu('telecharger','Télécharger',"telechargerVideo('"+id+"')")
- +ligneMenu('lien','Copier le lien',"copierTexte(location.href.split('#')[0]+'#video-"+id+"')")
- +(mienne?ligneMenu('epingle',v.epinglee?'Désépingler de mon profil':'Épingler sur mon profil',"epinglerVideo('"+id+"')"):'')
- +(mienne?ligneMenu('poubelle','Supprimer ma vidéo',"supprimerVideo('"+id+"')",true):'')
- +(!mienne?ligneMenu('fermer','Pas intéressé',"pasInteresse('"+id+"')"):'')
- +(!mienne?ligneMenu('alerte','Signaler',"signaler('"+id+"')"):'')
- +(!mienne?ligneMenu('interdit','Bloquer @'+v.createur,"bloquer('"+v.createur+"')",true):'');
-}
-function epinglerVideo(id){
- const v=etat.videos.find(x=>x.id===id);
- if(v){v.epinglee=!v.epinglee;sauver();toast(v.epinglee?'Vidéo épinglée sur ton profil':'Vidéo désépinglée');}
- fermerFeuilles();
-}
-function supprimerVideo(id){
- if(!confirm('Supprimer cette vidéo pour toujours ?'))return;
- etat.videos=etat.videos.filter(v=>v.id!==id);
- sauver();fermerFeuilles();rendreFeed();toast('Vidéo supprimée');
-}
-function pasInteresse(id){
- etat.pasInteresse.push(id);sauver();fermerFeuilles();rendreFeed();
- toast('On te montrera moins de vidéos comme celle-ci');
-}
-function signaler(id){
- fermerFeuilles();
- toast('Merci, vidéo signalée. L\'équipe Blink va la vérifier.');
- notifier('Signalement envoyé pour une vidéo','commentaire');
-}
-function bloquer(pseudo){
- if(!etat.bloques.includes(pseudo))etat.bloques.push(pseudo);
- etat.suivis=etat.suivis.filter(p=>p!==pseudo);
- sauver();fermerFeuilles();rendreFeed();toast('@'+pseudo+' bloqué');
-}
-   </script><script>
-let ongletProfilActuel='videos';
-
-function rendreDecouvrir(){
- const liste=toutesVideos().filter(v=>!etat.bloques.includes(v.createur))
-  .slice().sort((a,b)=>(b.vues||0)-(a.vues||0));
- $('grille-decouvrir').innerHTML=liste.map(v=>tuileHTML(v)).join('');
-}
-function filtrerDecouvrir(tag,bouton){
- document.querySelectorAll('#screen-decouvrir .chip').forEach(c=>c.classList.remove('actif'));
- bouton.classList.add('actif');
- let liste=toutesVideos();
- if(tag!=='Tout')liste=liste.filter(v=>v.desc.toLowerCase().includes(tag.toLowerCase()));
- $('grille-decouvrir').innerHTML=liste.length?liste.map(v=>tuileHTML(v)).join('')
-  :'<div class="vide" style="grid-column:1/-1">Aucune vidéo avec '+tag+' pour le moment.</div>';
-}
-function rechercher(texte){
- texte=texte.trim().toLowerCase();
- const zone=$('resultats-recherche');
- if(!texte){zone.innerHTML='';return;}
- const createurs=Object.keys(CREATEURS).concat([etat.profil.pseudo])
-  .filter((p,i,a)=>a.indexOf(p)===i)
-  .filter(p=>p.toLowerCase().includes(texte)||createurDe(p).nom.toLowerCase().includes(texte));
- const sons=SONS.filter(s=>(s.titre+' '+s.artiste).toLowerCase().includes(texte));
- const videos=toutesVideos().filter(v=>v.desc.toLowerCase().includes(texte));
- zone.innerHTML=
-  (createurs.length?'<div class="section-titre">Créateurs</div>'+createurs.map(p=>{
-    const c=createurDe(p);
-    return '<button class="conversation" onclick="voirCreateur(\''+p+'\')"><img src="'+c.avatar+'" alt=""><span><span class="c-nom">'+echapper(c.nom)+'</span><br><span class="c-dernier">@'+echapper(p)+' - '+formater(c.abonnes)+' abonnés</span></span></button>';
-   }).join(''):'')
- +(sons.length?'<div class="section-titre">Sons</div>'+sons.map(s=>
-    '<button class="conversation" onclick="ouvrirSon(\''+s.id+'\')"><span class="carre" style="background:linear-gradient(135deg,var(--violet),var(--rose));width:52px;height:52px;border-radius:12px">'+icone('musique',24)+'</span><span><span class="c-nom">'+echapper(s.titre)+'</span><br><span class="c-dernier">'+echapper(s.artiste)+'</span></span></button>'
-   ).join(''):'')
- +(videos.length?'<div class="section-titre">Vidéos</div><div class="grille">'+videos.map(v=>tuileHTML(v)).join('')+'</div>':'')
- +((!createurs.length&&!sons.length&&!videos.length)?'<div class="vide">Rien trouvé pour "'+echapper(texte)+'".</div>':'');
-}
-
-function rendreProfil(){
- const p=etat.profil;
- $('profil-pseudo-tete').textContent='@'+p.pseudo;
- $('profil-avatar').src=p.avatar;
- $('profil-nom').textContent=p.nom;
- $('profil-bio').textContent=p.bio+(p.lien?'\n'+p.lien:'');
- $('stat-abonnements').textContent=formater(etat.suivis.length);
- $('stat-abonnes').textContent=formater(12800);
- const jaimeRecus=toutesVideos().filter(v=>v.createur===p.pseudo).reduce((s,v)=>s+(v.likes||0),0);
- $('stat-jaime').textContent=formater(jaimeRecus);
- $('mes-coins').textContent=formater(etat.coins)+' Coins';
- majPointNotif();
- afficherOngletProfil();
-}
-function ongletProfil(nom,bouton){
- ongletProfilActuel=nom;
- document.querySelectorAll('.onglets-profil button').forEach(b=>b.classList.remove('actif'));
- bouton.classList.add('actif');
- afficherOngletProfil();
-}
-function afficherOngletProfil(){
- let liste=[],messageVide='';
- if(ongletProfilActuel==='videos'){
-  liste=toutesVideos().filter(v=>v.createur===etat.profil.pseudo)
-   .sort((a,b)=>(b.epinglee-a.epinglee));
-  messageVide='Tu n\'as pas encore publié de vidéo. Appuie sur + pour commencer.';
- }else if(ongletProfilActuel==='likees'){
-  liste=etat.likes.map(videoParId).filter(Boolean);
-  messageVide='Les vidéos que tu aimes apparaîtront ici.';
- }else if(ongletProfilActuel==='favoris'){
-  liste=etat.favoris.map(videoParId).filter(Boolean);
-  messageVide='Tes favoris apparaîtront ici.';
- }else{
-  liste=etat.brouillons;
-  messageVide='Aucun brouillon. Filme une vidéo et enregistre-la en brouillon.';
- }
- $('grille-profil').innerHTML=liste.map(v=>{
-  if(ongletProfilActuel==='brouillons')
-   return '<button class="tuile" onclick="ouvrirBrouillon(\''+v.id+'\')"><video src="'+v.src+'" muted playsinline preload="metadata"></video><span class="vues">Brouillon</span></button>';
-  return tuileHTML(v);
+function ouvrirPartage(id){
+ videoOuverte=trouverVideo(id);
+ var options=[
+  ['lien','Copier le lien','copierLien()'],
+  ['bulle','Envoyer en message','partagerMessage()'],
+  ['telecharger','Télécharger la vidéo','telechargerVideo()'],
+  ['partager','Partager ailleurs','partagerNatif()'],
+  ['codeqr','Code QR','toast(\'Code QR : bientôt\')']
+ ];
+ document.getElementById('options-partage').innerHTML=options.map(function(o){
+  return '<button class="menu-ligne" onclick="'+o[2]+'"><span class="carre" style="background:#262626">'+icone(o[0],20)+'</span><span class="texte-ligne">'+o[1]+'</span></button>';
  }).join('');
- $('profil-vide').style.display=liste.length?'none':'block';
- $('profil-vide').textContent=messageVide;
+ ouvrirFeuille('feuille-partage');
 }
-function ouvrirListe(type){
- ouvrirFeuille('liste');
- let pseudos=[],titre='';
- if(type==='abonnements'){titre='Abonnements';pseudos=etat.suivis;}
- if(type==='abonnes'){titre='Abonnés';pseudos=Object.keys(CREATEURS).filter(p=>p!==etat.profil.pseudo);}
- if(type==='jaime'){
-  titre="J'aime reçus";
-  $('liste-titre').textContent=titre;
-  const total=toutesVideos().filter(v=>v.createur===etat.profil.pseudo).reduce((s,v)=>s+(v.likes||0),0);
-  $('liste-corps').innerHTML='<div class="vide">Tes vidéos ont reçu <b style="color:inherit">'+formater(total)+' j\'aime</b> au total.<br>Continue à publier, Blink pousse les créateurs actifs.</div>';
-  return;
- }
- $('liste-titre').textContent=titre;
- $('liste-corps').innerHTML=pseudos.length?pseudos.map(p=>{
-  const c=createurDe(p);
-  return '<div class="conversation"><img src="'+c.avatar+'" alt="" onclick="voirCreateur(\''+p+'\')">'
-  +'<span style="flex:1" onclick="voirCreateur(\''+p+'\')"><span class="c-nom">'+echapper(c.nom)+'</span><br><span class="c-dernier">@'+echapper(p)+'</span></span>'
-  +'<button class="btn '+(etat.suivis.includes(p)?'gris':'rose')+' btn-petit" onclick="suivre(\''+p+'\');ouvrirListe(\''+type+'\')">'+(etat.suivis.includes(p)?'Suivi':'Suivre')+'</button></div>';
- }).join(''):'<div class="vide">Personne ici pour le moment.</div>';
+function lienVideo(){
+ return 'https://blink.app/v/'+(videoOuverte?videoOuverte.id:'');
 }
-
-function ouvrirEdition(){
- $('edition-avatar').src=etat.profil.avatar;
- $('edition-nom').value=etat.profil.nom;
- $('edition-pseudo').value=etat.profil.pseudo;
- $('edition-bio').value=etat.profil.bio;
- $('edition-lien').value=etat.profil.lien||'';
- aller('edition');
+function copierLien(){
+ if(navigator.clipboard)navigator.clipboard.writeText(lienVideo()).catch(function(){});
+ compterPartage();fermerFeuilles();toast('Lien copié');
 }
-function changerPhoto(input){
- const fichier=input.files[0];if(!fichier)return;
- const lecteur=new FileReader();
- lecteur.onload=()=>{
-  const img=new Image();
-  img.onload=()=>{
-   const toile=document.createElement('canvas');toile.width=400;toile.height=400;
-   const ctx=toile.getContext('2d');
-   const cote=Math.min(img.width,img.height);
-   ctx.drawImage(img,(img.width-cote)/2,(img.height-cote)/2,cote,cote,0,0,400,400);
-   etat.profil.avatar=toile.toDataURL('image/jpeg',0.85);
-   $('edition-avatar').src=etat.profil.avatar;sauver();toast('Photo changée');
-  };
-  img.src=lecteur.result;
- };
- lecteur.readAsDataURL(fichier);
+function partagerNatif(){
+ compterPartage();fermerFeuilles();
+ if(navigator.share)navigator.share({title:'Blink',text:videoOuverte?videoOuverte.desc:'',url:lienVideo()}).catch(function(){});
+ else toast('Lien prêt : '+lienVideo());
 }
-function enregistrerProfil(){
- const nom=$('edition-nom').value.trim();
- const pseudo=$('edition-pseudo').value.trim().replace(/^@/,'').replace(/\s+/g,'.').toLowerCase();
- if(!nom||!pseudo){toast('Nom et pseudo obligatoires');return;}
- if(pseudo!==etat.profil.pseudo&&CREATEURS[pseudo]){toast('Ce pseudo est déjà pris');return;}
- const ancien=etat.profil.pseudo;
- etat.profil.nom=nom;etat.profil.pseudo=pseudo;
- etat.profil.bio=$('edition-bio').value.trim();
- etat.profil.lien=$('edition-lien').value.trim();
- etat.videos.forEach(v=>{if(v.createur===ancien)v.createur=pseudo;});
- sauver();aller('profil');rendreFeed();toast('Profil enregistré');
+function partagerMessage(){
+ compterPartage();fermerFeuilles();
+ aller('messages');toast('Choisis une conversation');
 }
-   </script><script>
-let fluxCamera=null,enregistreur=null,morceaux=[],enregistrement=false;
-let faceCamera='user',dureeMax=15,minuteurSecondes=0,vitesse=1,filtreIndex=0;
-let videoEnCours=null,sonChoisi='s1',brouillonEnCours=null;
-
-function preparerStudio(){
- $('filtres').innerHTML=FILTRES.map((f,i)=>
-  '<button class="filtre '+(i===filtreIndex?'actif':'')+'" onclick="choisirFiltre('+i+')"><i style="background:'+f.fond+'"></i>'+f.nom+'</button>'
- ).join('');
- majStudioInfo();
+function telechargerVideo(){
+ if(!S.reglages.telechargements){toast('Téléchargements désactivés');return;}
+ compterPartage();fermerFeuilles();
+ if(videoOuverte)window.open(videoOuverte.src,'_blank');
 }
-function majStudioInfo(){
- $('btn-suivant').disabled=!videoEnCours;
- $('studio-info').textContent=videoEnCours
-  ?'Vidéo prête. Appuie sur Suivant pour publier.'
-  :'Durée max '+dureeMax+'s'+(minuteurSecondes?' - minuteur '+minuteurSecondes+'s':'')+' - son : '+sonParId(sonChoisi).titre;
+function compterPartage(){
+ S.compteurs.partages++;sauver();verifierMissions();
 }
-function choisirDuree(secondes,bouton){
- dureeMax=secondes;
- document.querySelectorAll('.duree').forEach(d=>d.classList.remove('actif'));
- bouton.classList.add('actif');majStudioInfo();
+function ouvrirOptions(id){
+ videoOuverte=trouverVideo(id);
+ var h='';
+ h+='<button class="menu-ligne" onclick="pasInteresse()"><span class="carre" style="background:#262626">'+icone('oeil',20)+'</span><span class="texte-ligne">Pas intéressé</span></button>';
+ h+='<button class="menu-ligne" onclick="signalerVideo()"><span class="carre" style="background:#dc2626">'+icone('alerte',20)+'</span><span class="texte-ligne">Signaler</span></button>';
+ if(videoOuverte&&!videoOuverte.mienne)
+  h+='<button class="menu-ligne" onclick="bloquerAuteur()"><span class="carre" style="background:#111">'+icone('interdit',20)+'</span><span class="texte-ligne">Bloquer '+echapper(videoOuverte.pseudo)+'</span></button>';
+ if(videoOuverte&&videoOuverte.mienne)
+  h+='<button class="menu-ligne" onclick="supprimerMaVideo()"><span class="carre" style="background:#dc2626">'+icone('poubelle',20)+'</span><span class="texte-ligne">Supprimer ma vidéo</span></button>';
+ document.getElementById('options-video').innerHTML=h;
+ ouvrirFeuille('feuille-options');
 }
-function choisirFiltre(i){
- filtreIndex=i;preparerStudio();
- const css=FILTRES[i].css;
- $('camera').style.filter=css;$('apercu-video').style.filter=css;
- if(videoEnCours)videoEnCours.filtre=css;
+function pasInteresse(){fermerFeuilles();toast('On te montrera moins de vidéos comme ça');}
+function signalerVideo(){fermerFeuilles();toast('Merci, notre équipe va vérifier');}
+function bloquerAuteur(){
+ if(!videoOuverte)return;
+ S.bloques[videoOuverte.pseudo]=true;
+ delete S.suivis[videoOuverte.pseudo];
+ sauver();fermerFeuilles();toast(videoOuverte.pseudo+' bloqué');
+ construireFeed();
 }
-function defilerFiltres(){choisirFiltre((filtreIndex+1)%FILTRES.length);toast('Filtre : '+FILTRES[filtreIndex].nom);}
-function changerMinuteur(){
- minuteurSecondes=minuteurSecondes===0?3:(minuteurSecondes===3?10:0);
- $('minuteur-label').textContent=minuteurSecondes?minuteurSecondes+'s':'Minuteur';
- majStudioInfo();
+function supprimerMaVideo(){
+ if(!videoOuverte||!videoOuverte.mienne)return;
+ if(!confirm('Supprimer cette vidéo ?'))return;
+ S.videos.splice(videoOuverte.index,1);
+ sauver();fermerFeuilles();toast('Vidéo supprimée');
+ construireFeed();
 }
-function changerVitesse(){
- vitesse=vitesse===1?1.5:(vitesse===1.5?2:(vitesse===2?0.5:1));
- $('vitesse-label').textContent=vitesse+'x';
- $('apercu-video').playbackRate=vitesse;
+  </script><script>
+var reponseA=null;
+function ouvrirCommentaires(id){
+ videoOuverte=trouverVideo(id);
+ reponseA=null;
+ afficherCommentaires();
+ ouvrirFeuille('feuille-commentaires');
 }
-function ouvrirStickers(){
- ouvrirFeuille('menu');
- $('menu-corps').previousElementSibling.querySelector('span').textContent='Stickers';
- const stickers=['😀','😂','🔥','❤️','⭐','👑','🎵','⚽','🌍','✨','🙏','💪'];
- $('menu-corps').innerHTML='<div class="cadeaux">'+stickers.map(s=>
-  '<button class="cadeau" onclick="poserSticker(\''+s+'\')"><span>'+s+'</span></button>').join('')
-  +'</div><button class="menu-ligne" onclick="poserSticker(\'\')">'+icone('fermer',22)+'Retirer le sticker</button>';
+function afficherCommentaires(){
+ if(!videoOuverte)return;
+ var liste=commentairesDe(videoOuverte);
+ document.getElementById('commentaires-titre').textContent=liste.length+' commentaires';
+ var epingleId=S.epingles[videoOuverte.id];
+ liste.sort(function(a,b){
+  if(a.id===epingleId)return -1;
+  if(b.id===epingleId)return 1;
+  return b.likes-a.likes;
+ });
+ document.getElementById('liste-commentaires').innerHTML=liste.map(function(c){
+  var aime=!!S.commentairesAimes[videoOuverte.id+'_'+c.id];
+  var h='<div class="commentaire">'+avatarHTML(c.pseudo)+'<div style="flex:1">';
+  if(c.id===epingleId)h+='<div class="epingle">'+icone('epingle',13)+' Épinglé par le créateur</div>';
+  h+='<div class="co-pseudo">'+echapper(c.pseudo)+badges(c.pseudo)+'</div>';
+  h+='<div class="co-texte">'+avecHashtags(c.texte)+'</div>';
+  h+='<div class="co-actions">';
+  h+='<button onclick="aimerCommentaire(\''+c.id+'\')" style="'+(aime?'color:#ff2e63':'')+'">'+icone('coeur',15)+' '+formater(c.likes+(aime?1:0))+'</button>';
+  h+='<button onclick="repondreA(\''+c.id+'\',\''+c.pseudo+'\')">Répondre</button>';
+  if(videoOuverte.mienne)h+='<button onclick="epingler(\''+c.id+'\')">'+icone('epingle',14)+' Épingler</button>';
+  h+='</div>';
+  var reps=(S.reponses[videoOuverte.id]||{})[c.id]||[];
+  reps.forEach(function(r){
+   h+='<div class="commentaire" style="padding:8px 0 0">'+avatarHTML(r.pseudo)+'<div><div class="co-pseudo">'+echapper(r.pseudo)+badges(r.pseudo)+'</div><div class="co-texte">'+avecHashtags(r.texte)+'</div></div></div>';
+  });
+  h+='</div></div>';
+  return h;
+ }).join('')||'<div class="vide">Aucun commentaire. Sois le premier.</div>';
 }
-function poserSticker(s){
- $('sticker-pose').textContent=s;
- if(videoEnCours)videoEnCours.sticker=s;
- fermerFeuilles();
+function aimerCommentaire(id){
+ var cle=videoOuverte.id+'_'+id;
+ if(S.commentairesAimes[cle])delete S.commentairesAimes[cle];
+ else S.commentairesAimes[cle]=true;
+ sauver();afficherCommentaires();
 }
-async function demarrerCamera(){
- try{
-  if(fluxCamera)fluxCamera.getTracks().forEach(t=>t.stop());
-  fluxCamera=await navigator.mediaDevices.getUserMedia({video:{facingMode:faceCamera},audio:true});
-  const cam=$('camera');cam.srcObject=fluxCamera;cam.style.display='block';
-  $('apercu-video').style.display='none';$('studio-vide').style.display='none';
-  toast('Caméra prête, appuie sur le bouton rouge');
- }catch(e){toast('Caméra refusée. Autorise la caméra ou utilise Galerie.');}
-}
-function retournerCamera(){
- faceCamera=faceCamera==='user'?'environment':'user';
- if(fluxCamera)demarrerCamera();else toast('Démarre d\'abord la caméra');
-}
-function basculerEnregistrement(){
- if(enregistrement){enregistreur.stop();return;}
- if(!fluxCamera){demarrerCamera();return;}
- if(minuteurSecondes>0){
-  let reste=minuteurSecondes;const zone=$('compte-rebours');
-  zone.style.display='flex';zone.textContent=reste;
-  const intervalle=setInterval(()=>{
-   reste--;
-   if(reste<=0){clearInterval(intervalle);zone.style.display='none';commencerEnregistrement();}
-   else zone.textContent=reste;
-  },1000);
- }else commencerEnregistrement();
-}
-function commencerEnregistrement(){
- morceaux=[];
- try{enregistreur=new MediaRecorder(fluxCamera);}
- catch(e){toast('Enregistrement non supporté sur ce navigateur');return;}
- enregistreur.ondataavailable=e=>{if(e.data.size)morceaux.push(e.data);};
- enregistreur.onstop=()=>{
-  enregistrement=false;$('btn-rec').classList.remove('rec');
-  const blob=new Blob(morceaux,{type:enregistreur.mimeType||'video/webm'});
-  stockerVideo(blob,src=>poserVideoPrete(src));
- };
- enregistreur.start();enregistrement=true;$('btn-rec').classList.add('rec');
- toast('Enregistrement... max '+dureeMax+'s');
- setTimeout(()=>{if(enregistrement)enregistreur.stop();},dureeMax*1000);
-}
-function stockerVideo(blob,suite){
- if(blob.size<=6*1024*1024){
-  const lecteur=new FileReader();
-  lecteur.onload=()=>suite(lecteur.result);
-  lecteur.readAsDataURL(blob);
- }else{
-  toast('Vidéo lourde : gardée pour cette session, publie-la maintenant');
-  suite(URL.createObjectURL(blob));
- }
-}
-function choisirVideo(input){
- const fichier=input.files[0];if(!fichier)return;
- stockerVideo(fichier,src=>poserVideoPrete(src));
- input.value='';
-}
-function poserVideoPrete(src){
- videoEnCours={src:src,filtre:FILTRES[filtreIndex].css,sticker:$('sticker-pose').textContent};
- const apercu=$('apercu-video');
- apercu.src=src;apercu.style.display='block';apercu.style.filter=videoEnCours.filtre;
- apercu.playbackRate=vitesse;apercu.muted=false;
- $('camera').style.display='none';$('studio-vide').style.display='none';
- apercu.play().catch(()=>{apercu.muted=true;apercu.play().catch(()=>{});});
- majStudioInfo();toast('Vidéo prête');
-}
-function fermerStudio(){
- if(fluxCamera){fluxCamera.getTracks().forEach(t=>t.stop());fluxCamera=null;}
- $('camera').style.display='none';$('apercu-video').pause();
- aller('feed');
-}
-function allerPublication(){
- if(!videoEnCours)return;
- $('apercu-video').pause();
- const pub=$('pub-apercu');pub.src=videoEnCours.src;pub.style.filter=videoEnCours.filtre||'none';
- pub.play().catch(()=>{});
- $('pub-son').textContent=sonParId(sonChoisi).titre+' - '+sonParId(sonChoisi).artiste;
- aller('publication');
-}
-function ajouterHashtag(tag){
- const champ=$('pub-desc');
- if(!champ.value.includes(tag))champ.value=(champ.value+' '+tag).trim();
+function repondreA(id,pseudo){
+ reponseA=id;
+ var champ=document.getElementById('champ-commentaire');
+ champ.placeholder='Répondre à '+pseudo+'...';
  champ.focus();
 }
-function publier(enBrouillon){
- if(!videoEnCours)return;
- let desc=$('pub-desc').value.trim()||'Nouvelle vidéo sur Blink #Blink';
- if(videoEnCours.sticker)desc+=' '+videoEnCours.sticker;
- const video={
-  id:'v'+Date.now(),createur:etat.profil.pseudo,desc:desc,src:videoEnCours.src,
-  son:sonChoisi,filtre:videoEnCours.filtre||'none',likes:0,vues:0,partages:0,
-  visibilite:$('pub-visibilite').value,epinglee:false
- };
- if(brouillonEnCours){etat.brouillons=etat.brouillons.filter(b=>b.id!==brouillonEnCours);brouillonEnCours=null;}
- if(enBrouillon){etat.brouillons.unshift(video);toast('Enregistré en brouillon');}
- else{etat.videos.unshift(video);toast('Vidéo publiée sur Blink');notifier('Ta vidéo est publiée','abonne');}
- sauver();
- videoEnCours=null;$('pub-desc').value='';$('sticker-pose').textContent='';
- rendreFeed();
- if(enBrouillon){aller('profil');}else{regarderVideo(video.id);}
+function epingler(id){
+ if(S.epingles[videoOuverte.id]===id)delete S.epingles[videoOuverte.id];
+ else{S.epingles[videoOuverte.id]=id;toast('Commentaire épinglé');}
+ sauver();afficherCommentaires();
 }
-function ouvrirBrouillon(id){
- const b=etat.brouillons.find(x=>x.id===id);if(!b)return;
- brouillonEnCours=id;sonChoisi=b.son||'s1';
- videoEnCours={src:b.src,filtre:b.filtre||'none',sticker:''};
- $('pub-desc').value=b.desc;
- allerPublication();
+function envoyerCommentaire(){
+ var champ=document.getElementById('champ-commentaire');
+ var texte=champ.value.trim();
+ if(!texte||!videoOuverte)return;
+ if(!S.reglages.commentaires){toast('Commentaires désactivés');return;}
+ if(reponseA){
+  if(!S.reponses[videoOuverte.id])S.reponses[videoOuverte.id]={};
+  if(!S.reponses[videoOuverte.id][reponseA])S.reponses[videoOuverte.id][reponseA]=[];
+  S.reponses[videoOuverte.id][reponseA].push({pseudo:S.pseudo,texte:texte});
+  reponseA=null;
+  champ.placeholder='Ajoute un commentaire...';
+ }else{
+  if(!S.commentaires[videoOuverte.id])S.commentaires[videoOuverte.id]=[];
+  S.commentaires[videoOuverte.id].push({pseudo:S.pseudo,texte:texte,likes:0,id:'c'+Date.now()});
+ }
+ S.compteurs.commentaires++;
+ champ.value='';
+ sauver();verifierMissions();afficherCommentaires();
 }
-function basculerReglage(cle,bouton){
- etat.reglages[cle]=!etat.reglages[cle];sauver();
- const inter=bouton.querySelector('.interrupteur');
- if(inter)inter.classList.toggle('on',etat.reglages[cle]);
-}
-   </script><script>
-let contexteSons='studio',sonPage=null,audioSon=null,chatActuel=null;
-let fluxDirect=null,intervalleDirect=null,spectateurs=0;
-
-function ouvrirSons(contexte){
- contexteSons=contexte;ouvrirFeuille('sons');
- $('liste-sons').innerHTML=SONS.map(s=>{
-  const usages=toutesVideos().filter(v=>v.son===s.id).length;
-  return '<div class="conversation"><span class="carre" style="background:linear-gradient(135deg,var(--violet),var(--rose));width:52px;height:52px;border-radius:12px">'+icone('musique',24)+'</span>'
-  +'<span style="flex:1"><span class="c-nom">'+echapper(s.titre)+'</span><br><span class="c-dernier">'+echapper(s.artiste)+' - '+usages+' vidéo(s)</span></span>'
-  +'<button class="btn gris btn-petit" onclick="ecouterApercu(\''+s.id+'\',this)">Écouter</button>'
-  +'<button class="btn rose btn-petit" onclick="choisirSon(\''+s.id+'\')">Utiliser</button></div>';
+function ouvrirCadeaux(){
+ document.getElementById('cadeaux-solde').textContent=formater(S.coins)+' coins';
+ document.getElementById('grille-cadeaux').innerHTML=CADEAUX.map(function(c,i){
+  return '<button class="cadeau" onclick="envoyerCadeau('+i+')"><span>'+c.emoji+'</span>'+c.nom+'<br><small>'+formater(c.prix)+' coins</small></button>';
  }).join('');
+ ouvrirFeuille('feuille-cadeaux');
 }
-function ecouterApercu(id,bouton){
- const s=sonParId(id);
- if(audioSon&&!audioSon.paused&&audioSon.dataset.id===id){audioSon.pause();bouton.textContent='Écouter';return;}
- if(audioSon)audioSon.pause();
- audioSon=new Audio(s.audio);audioSon.dataset.id=id;
- audioSon.play().catch(()=>toast('Lecture du son impossible ici'));
- bouton.textContent='Pause';
- audioSon.onended=()=>bouton.textContent='Écouter';
-}
-function choisirSon(id){
- sonChoisi=id;
- if(audioSon)audioSon.pause();
+function envoyerCadeau(i){
+ var c=CADEAUX[i];
+ if(S.coins<c.prix){fermerFeuilles();toast('Pas assez de coins, recharge ton solde');aller('recharge');return;}
+ ajouterCoins(-c.prix,'Cadeau envoyé : '+c.nom);
  fermerFeuilles();
- $('pub-son').textContent=sonParId(id).titre+' - '+sonParId(id).artiste;
- toast('Son choisi : '+sonParId(id).titre);
- majStudioInfo();
+ toast(c.emoji+' '+c.nom+' envoyé');
+ notifier('Tu as envoyé un cadeau '+c.nom);
+ if(ecranActuel==='live')ajouterChatLive(S.pseudo,'a envoyé '+c.emoji+' '+c.nom);
 }
-function ouvrirSon(id){
- sonPage=id;const s=sonParId(id);
- $('son-titre').textContent=s.titre;
- $('son-artiste').textContent=s.artiste;
- const videos=toutesVideos().filter(v=>v.son===id);
- $('son-usages').textContent=videos.length+' vidéo(s) avec ce son';
- $('grille-son').innerHTML=videos.length?videos.map(v=>tuileHTML(v)).join('')
-  :'<div class="vide" style="grid-column:1/-1">Aucune vidéo avec ce son. Sois le premier.</div>';
- $('btn-ecouter').textContent='Écouter';
+  </script><script>
+function tuileHTML(v){
+ var tendance=(v.likes||0)>80000?'<span class="tendance">Tendance</span>':'';
+ return '<button class="tuile" onclick="ouvrirVideo(\''+v.id+'\')"><video src="'+v.src+'" muted playsinline preload="metadata"></video>'+tendance+'<span class="vues">'+icone('lecture',13)+formater(v.vues||v.likes)+'</span></button>';
+}
+function ouvrirVideo(id){
+ modeFeed='pourtoi';
+ document.getElementById('onglet-pourtoi').classList.add('actif');
+ document.getElementById('onglet-suivis').classList.remove('actif');
+ construireFeed();
+ aller('feed');
+ for(var i=0;i<videosFeed.length;i++){
+  if(videosFeed[i].id===id){
+   indexActuel=i;
+   var feed=document.getElementById('feed');
+   setTimeout(function(){feed.scrollTop=i*feed.clientHeight;jouerCourante();},60);
+   return;
+  }
+ }
+ toast('Vidéo privée ou introuvable');
+}
+function filtrerDecouvrir(filtre,bouton){
+ filtreDecouvrir=filtre;
+ var chips=document.querySelectorAll('#screen-decouvrir .chip');
+ for(var i=0;i<chips.length;i++)chips[i].classList.remove('actif');
+ bouton.classList.add('actif');
+ afficherDecouvrir();
+}
+function afficherDecouvrir(){
+ var toutes=toutesVideos().filter(function(v){return !v.prive&&!S.bloques[v.pseudo];});
+ if(filtreDecouvrir!=='Tout'){
+  toutes=toutes.filter(function(v){
+   return (v.desc+' '+v.son).toLowerCase().indexOf(filtreDecouvrir.toLowerCase())>=0;
+  });
+ }
+ toutes.sort(function(a,b){return (b.likes||0)-(a.likes||0);});
+ document.getElementById('grille-decouvrir').innerHTML=
+  toutes.map(tuileHTML).join('')||'<div class="vide" style="grid-column:1/4">Rien pour '+echapper(filtreDecouvrir)+'</div>';
+}
+function rechercher(q){
+ q=(q||'').trim().toLowerCase();
+ var zone=document.getElementById('resultats-recherche');
+ if(!q){zone.innerHTML='';afficherDecouvrir();return;}
+ var pseudos={};
+ toutesVideos().forEach(function(v){pseudos[v.pseudo]=true;});
+ pseudos[S.pseudo]=true;
+ var trouves=Object.keys(pseudos).filter(function(p){
+  return p.toLowerCase().indexOf(q)>=0&&!S.bloques[p];
+ });
+ var videos=toutesVideos().filter(function(v){
+  return !v.prive&&(v.desc+' '+v.son+' '+v.pseudo).toLowerCase().indexOf(q)>=0;
+ });
+ var h='';
+ if(trouves.length){
+  h+='<div class="section-titre">Créateurs</div>';
+  h+=trouves.map(function(p){return ligneCreateur(p);}).join('');
+ }
+ h+='<div class="section-titre">Vidéos</div>';
+ h+='<div class="grille">'+videos.map(tuileHTML).join('')+'</div>';
+ if(!trouves.length&&!videos.length)h='<div class="vide">Aucun résultat pour « '+echapper(q)+' »</div>';
+ zone.innerHTML=h;
+ document.getElementById('grille-decouvrir').innerHTML='';
+}
+function ligneCreateur(pseudo){
+ var suit=!!S.suivis[pseudo];
+ var bouton=pseudo===S.pseudo?'':'<button class="btn btn-petit '+(suit?'gris':'')+'" onclick="event.stopPropagation();suivre(\''+pseudo+'\')">'+(suit?'Suivi':'Suivre')+'</button>';
+ return '<div class="conversation" onclick="ouvrirProfil(\''+pseudo+'\')">'+avatarHTML(pseudo)+
+  '<div style="flex:1"><div class="c-nom">'+echapper(pseudo)+badges(pseudo)+'</div>'+
+  '<div class="c-dernier">'+(estFondateur(pseudo)?'Fondateur de Blink':'Créateur Blink')+'</div></div>'+bouton+'</div>';
+}
+function ouvrirSon(son){
+ sonOuvert=son;
+ var videos=toutesVideos().filter(function(v){return v.son===son&&!v.prive;});
+ var parties=son.split('·');
+ document.getElementById('son-titre').textContent=(parties[0]||son).trim();
+ document.getElementById('son-artiste').textContent=(parties[1]||'').trim();
+ document.getElementById('son-nombre').textContent=videos.length+' vidéo'+(videos.length>1?'s':'');
+ document.getElementById('btn-favori-son').textContent=S.sonsFavoris[son]?'Retirer des favoris':'Ajouter aux favoris';
+ document.getElementById('grille-son').innerHTML=videos.map(tuileHTML).join('')||'<div class="vide" style="grid-column:1/4">Aucune vidéo</div>';
  aller('son');
 }
-function ecouterSon(){ecouterApercu(sonPage,$('btn-ecouter'));}
-function utiliserSon(){sonChoisi=sonPage;aller('studio');toast('Filme avec : '+sonParId(sonPage).titre);}
-
-/* MESSAGES */
-function conversationsParDefaut(){
- if(Object.keys(etat.conversations).length)return;
- etat.conversations={
-  'danse.kivu':[{de:'danse.kivu',texte:'Salut, ton Blink avance bien'},{de:'moi',texte:'Merci, on publie bientôt'}],
-  'musique.goma':[{de:'musique.goma',texte:'Je t\'envoie le nouveau son'}],
-  'humour.rdc':[{de:'humour.rdc',texte:'On fait un duo ?'}]
- };
- sauver();
+function utiliserSon(){
+ studio.son=sonOuvert;
+ aller('studio');
+ toast('Son ajouté : '+sonOuvert);
 }
-function rendreConversations(){
- conversationsParDefaut();
- const pseudos=Object.keys(etat.conversations).filter(p=>!etat.bloques.includes(p));
- $('liste-conversations').innerHTML=pseudos.length?pseudos.map(p=>{
-  const c=createurDe(p);const msgs=etat.conversations[p];
-  const dernier=msgs.length?msgs[msgs.length-1].texte:'';
-  return '<button class="conversation" onclick="ouvrirChat(\''+p+'\')"><img src="'+c.avatar+'" alt=""><span><span class="c-nom">'+echapper(c.nom)+'</span><br><span class="c-dernier">'+echapper(dernier)+'</span></span></button>';
- }).join(''):'<div class="vide">Aucune conversation. Appuie sur le crayon pour écrire à un créateur.</div>';
+function favoriSon(){
+ if(S.sonsFavoris[sonOuvert]){delete S.sonsFavoris[sonOuvert];toast('Son retiré des favoris');}
+ else{S.sonsFavoris[sonOuvert]=true;toast('Son ajouté aux favoris');}
+ sauver();ouvrirSon(sonOuvert);
 }
-function nouvelleConversation(){
- ouvrirFeuille('liste');$('liste-titre').textContent='Nouveau message';
- $('liste-corps').innerHTML=Object.keys(CREATEURS).filter(p=>p!==etat.profil.pseudo).map(p=>{
-  const c=createurDe(p);
-  return '<button class="conversation" onclick="fermerFeuilles();ouvrirChat(\''+p+'\')"><img src="'+c.avatar+'" alt=""><span><span class="c-nom">'+echapper(c.nom)+'</span><br><span class="c-dernier">@'+echapper(p)+'</span></span></button>';
+  </script><script>
+function ouvrirMonProfil(){
+ profilOuvert=S.pseudo;
+ afficherProfil(S.pseudo);
+ aller('profil');
+}
+function ouvrirProfil(pseudo){
+ profilOuvert=pseudo;
+ afficherProfil(pseudo);
+ aller('profil');
+}
+function statsDe(pseudo){
+ var videos=toutesVideos().filter(function(v){return v.pseudo===pseudo;});
+ var jaime=0;
+ videos.forEach(function(v){jaime+=v.likes||0;});
+ var base=0;
+ for(var i=0;i<pseudo.length;i++)base+=pseudo.charCodeAt(i)*137;
+ if(pseudo===S.pseudo){
+  return {suivis:Object.keys(S.suivis).length,abonnes:base%900+Object.keys(S.suivis).length*3,jaime:jaime};
+ }
+ return {suivis:base%400+40,abonnes:base%90000+1200,jaime:jaime};
+}
+function afficherProfil(pseudo){
+ var moi=pseudo===S.pseudo;
+ document.getElementById('profil-pseudo-tete').innerHTML=echapper(pseudo)+badges(pseudo);
+ document.getElementById('profil-pseudo').textContent=pseudo;
+ document.getElementById('profil-badge').innerHTML=badges(pseudo);
+ document.getElementById('profil-etiquette').innerHTML=etiquetteFondateur(pseudo);
+ var avatar=document.getElementById('profil-avatar');
+ if(moi&&S.photo)avatar.innerHTML='<img src="'+S.photo+'">';
+ else avatar.textContent=initiale(pseudo);
+ document.getElementById('profil-bio').innerHTML=moi
+  ? avecHashtags(S.bio)+(S.lien?'<br><span class="hashtag">'+echapper(S.lien)+'</span>':'')
+  : (estFondateur(pseudo)?'Fondateur de Blink\nBunia, RDC':'Créateur sur Blink');
+ var st=statsDe(pseudo);
+ document.getElementById('stat-suivis').textContent=formater(st.suivis);
+ document.getElementById('stat-abonnes').textContent=formater(st.abonnes);
+ document.getElementById('stat-jaime').textContent=formater(st.jaime);
+ document.getElementById('stat-suivis').parentNode.onclick=function(){afficherAbonnes('suivis');};
+ document.getElementById('stat-abonnes').parentNode.onclick=function(){afficherAbonnes('abonnes');};
+ var b1=document.getElementById('btn-profil-1');
+ var b2=document.getElementById('btn-profil-2');
+ if(moi){
+  b1.textContent='Modifier le profil';b1.className='btn';
+  b2.innerHTML=icone('partager',16)+' Partager';
+ }else{
+  var suit=!!S.suivis[pseudo];
+  b1.textContent=suit?'Suivi':'Suivre';b1.className='btn'+(suit?' gris':'');
+  b2.innerHTML=icone('bulle',16)+' Message';
+ }
+ document.getElementById('bloc-coins').style.display=moi?'flex':'none';
+ document.getElementById('coins-montant').textContent=formater(S.coins)+' coins';
+ document.getElementById('coins-sous').textContent=
+  S.premium&&S.premiumJusqua>Date.now()?'Premium actif':'Monétisation et Premium';
+ afficherGrilleProfil();
+}
+function actionProfil1(){
+ if(profilOuvert===S.pseudo)aller('modifier');
+ else suivre(profilOuvert);
+}
+function actionProfil2(){
+ if(profilOuvert===S.pseudo)partagerProfil();
+ else ouvrirChat(profilOuvert);
+}
+function partagerProfil(){
+ var lien='https://blink.app/'+(profilOuvert||S.pseudo);
+ if(navigator.share)navigator.share({title:'Blink',text:'Suis-moi sur Blink',url:lien}).catch(function(){});
+ else if(navigator.clipboard){navigator.clipboard.writeText(lien).catch(function(){});toast('Lien du profil copié');}
+ else toast(lien);
+}
+function ongletProfil(onglet){
+ ongletProfilActuel=onglet;
+ ['videos','aimes','favoris','privees'].forEach(function(o){
+  document.getElementById('pt-'+o).classList.toggle('actif',o===onglet);
+ });
+ afficherGrilleProfil();
+}
+function afficherGrilleProfil(){
+ var pseudo=profilOuvert||S.pseudo;
+ var moi=pseudo===S.pseudo;
+ var toutes=toutesVideos();
+ var liste=[];
+ if(ongletProfilActuel==='videos')
+  liste=toutes.filter(function(v){return v.pseudo===pseudo&&!v.prive;});
+ if(ongletProfilActuel==='aimes')
+  liste=moi?toutes.filter(function(v){return S.aimees[v.id]&&!v.prive;}):[];
+ if(ongletProfilActuel==='favoris')
+  liste=moi?toutes.filter(function(v){return S.favoris[v.id]&&!v.prive;}):[];
+ if(ongletProfilActuel==='privees')
+  liste=moi?toutes.filter(function(v){return v.mienne&&v.prive;}):[];
+ var messages={videos:'Aucune vidéo pour le moment',aimes:'Aucune vidéo aimée',favoris:'Aucun favori',privees:'Aucune vidéo privée'};
+ document.getElementById('grille-profil').innerHTML=
+  liste.map(tuileHTML).join('')||'<div class="vide" style="grid-column:1/4">'+messages[ongletProfilActuel]+'</div>';
+}
+function afficherAbonnes(type){
+ document.getElementById('abonnes-titre').textContent=type==='suivis'?'Suivis':'Abonnés';
+ var liste;
+ if(type==='suivis'&&(profilOuvert===S.pseudo)){
+  liste=Object.keys(S.suivis);
+ }else{
+  var pseudos={};
+  toutesVideos().forEach(function(v){pseudos[v.pseudo]=true;});
+  liste=Object.keys(pseudos).filter(function(p){return p!==profilOuvert;});
+ }
+ document.getElementById('liste-abonnes').innerHTML=
+  liste.map(ligneCreateur).join('')||'<div class="vide">Personne pour le moment</div>';
+ aller('abonnes');
+}
+function remplirModifier(){
+ document.getElementById('mod-pseudo').value=S.pseudo;
+ document.getElementById('mod-bio').value=S.bio;
+ document.getElementById('mod-lien').value=S.lien;
+}
+function sauverProfil(){
+ var pseudo=document.getElementById('mod-pseudo').value.trim();
+ if(pseudo&&pseudo.charAt(0)!=='@')pseudo='@'+pseudo;
+ if(pseudo.length<3){toast('Pseudo trop court');return;}
+ S.pseudo=pseudo.toLowerCase().replace(/\s+/g,'.');
+ S.bio=document.getElementById('mod-bio').value.trim();
+ S.lien=document.getElementById('mod-lien').value.trim();
+ var fichier=document.getElementById('mod-photo').files[0];
+ if(fichier){
+  var lecteur=new FileReader();
+  lecteur.onload=function(){
+   S.photo=lecteur.result;sauver();majNavAvatar();ouvrirMonProfil();toast('Profil enregistré');
+  };
+  lecteur.readAsDataURL(fichier);
+ }else{
+  sauver();majNavAvatar();ouvrirMonProfil();toast('Profil enregistré');
+ }
+}
+function majNavAvatar(){
+ var a=document.getElementById('nav-avatar');
+ if(S.photo)a.innerHTML='<img src="'+S.photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';
+ else a.textContent=initiale(S.pseudo);
+}
+   </script><script>
+function majBadgesNav(){
+ var nonLues=S.notifications.filter(function(n){return !n.lu;}).length;
+ var badge=document.getElementById('badge-messages');
+ var msgs=0;
+ Object.keys(S.conversations).forEach(function(p){
+  msgs+=S.conversations[p].filter(function(m){return !m.moi&&!m.lu;}).length;
+ });
+ badge.style.display=msgs?'flex':'none';
+ badge.textContent=msgs;
+}
+function afficherConversations(){
+ var pseudos=Object.keys(S.conversations).filter(function(p){return !S.bloques[p];});
+ if(!pseudos.length){
+  document.getElementById('liste-conversations').innerHTML=
+   '<div class="vide">Aucune conversation.<br>Va sur un profil et touche Message.</div>';
+  return;
+ }
+ document.getElementById('liste-conversations').innerHTML=pseudos.map(function(p){
+  var msgs=S.conversations[p];
+  var dernier=msgs[msgs.length-1];
+  var nonLus=msgs.filter(function(m){return !m.moi&&!m.lu;}).length;
+  return '<button class="conversation" onclick="ouvrirChat(\''+p+'\')">'+avatarHTML(p)+
+   '<div style="flex:1;min-width:0"><div class="c-nom">'+echapper(p)+badges(p)+'</div>'+
+   '<div class="c-dernier">'+echapper(dernier?dernier.texte:'')+'</div></div>'+
+   (nonLus?'<span class="badge-nav" style="position:static">'+nonLus+'</span>':'')+'</button>';
  }).join('');
 }
-function ouvrirChat(pseudo){
- chatActuel=pseudo;
- if(!etat.conversations[pseudo])etat.conversations[pseudo]=[];
- $('chat-nom').textContent=createurDe(pseudo).nom;
- rendreBulles();aller('chat');
+function nouvelleConversation(){
+ var pseudos={};
+ toutesVideos().forEach(function(v){if(!v.mienne)pseudos[v.pseudo]=true;});
+ var liste=Object.keys(pseudos).filter(function(p){return !S.bloques[p];});
+ document.getElementById('liste-conversations').innerHTML=
+  '<div class="section-titre">Nouvelle conversation</div>'+liste.map(ligneCreateur).join('');
 }
-function rendreBulles(){
- const msgs=etat.conversations[chatActuel]||[];
- $('bulles').innerHTML=msgs.length?msgs.map(m=>
-  '<div class="bulle '+(m.de==='moi'?'moi':'')+'">'+echapper(m.texte)+'</div>'
- ).join(''):'<div class="vide">Écris le premier message à @'+echapper(chatActuel)+'.</div>';
- $('bulles').scrollTop=$('bulles').scrollHeight;
+function ouvrirChat(pseudo){
+ chatOuvert=pseudo;
+ if(!S.conversations[pseudo]){
+  S.conversations[pseudo]=[{texte:'Salut, bienvenue sur Blink',moi:false,lu:true,date:Date.now()}];
+ }
+ S.conversations[pseudo].forEach(function(m){m.lu=true;});
+ sauver();majBadgesNav();
+ document.getElementById('chat-nom').innerHTML=echapper(pseudo)+badges(pseudo);
+ afficherBulles();
+ aller('chat');
+}
+function afficherBulles(){
+ var msgs=S.conversations[chatOuvert]||[];
+ document.getElementById('bulles').innerHTML=msgs.map(function(m){
+  return '<div class="bulle'+(m.moi?' moi':'')+'">'+echapper(m.texte)+'</div>';
+ }).join('');
+ var zone=document.getElementById('bulles');
+ zone.scrollTop=zone.scrollHeight;
 }
 function envoyerMessage(){
- const champ=$('champ-message');const texte=champ.value.trim();
- if(!texte||!chatActuel)return;
- if(etat.bloques.includes(chatActuel)){toast('Cette personne est bloquée');return;}
- etat.conversations[chatActuel].push({de:'moi',texte:texte});
- champ.value='';sauver();rendreBulles();
- const cible=chatActuel;
- setTimeout(()=>{
-  const reponses=['Bien reçu','On se parle bientôt','Blink va cartonner','Envoie-moi ta prochaine vidéo','D\'accord, on fait ça'];
-  etat.conversations[cible].push({de:cible,texte:reponses[Math.floor(Math.random()*reponses.length)]});
-  sauver();
-  if(ecranActuel==='chat'&&chatActuel===cible)rendreBulles();
-  notifier('Nouveau message de @'+cible,'message');
+ var champ=document.getElementById('champ-message');
+ var texte=champ.value.trim();
+ if(!texte||!chatOuvert)return;
+ S.conversations[chatOuvert].push({texte:texte,moi:true,lu:true,date:Date.now()});
+ champ.value='';
+ sauver();afficherBulles();
+ var cible=chatOuvert;
+ setTimeout(function(){
+  var reponses=['Bien reçu','On se capte sur Blink','Ta dernière vidéo est propre','Envoie-moi ton prochain live','Validé depuis Bunia'];
+  S.conversations[cible].push({texte:reponses[Math.floor(Math.random()*reponses.length)],moi:false,lu:chatOuvert===cible&&ecranActuel==='chat',date:Date.now()});
+  sauver();majBadgesNav();
+  if(ecranActuel==='chat'&&chatOuvert===cible)afficherBulles();
  },1400);
 }
 function bloquerChat(){
- if(!chatActuel)return;
- if(confirm('Bloquer @'+chatActuel+' ?')){bloquer(chatActuel);aller('messages');}
+ if(!chatOuvert)return;
+ if(!confirm('Bloquer '+chatOuvert+' ?'))return;
+ S.bloques[chatOuvert]=true;
+ delete S.suivis[chatOuvert];
+ sauver();toast(chatOuvert+' bloqué');
+ aller('messages');
 }
-
-/* NOTIFICATIONS */
-function rendreNotifications(){
- const liste=etat.notifications;
- $('liste-notifications').innerHTML=liste.length?liste.map(n=>
-  '<div class="conversation" style="'+(n.lu?'opacity:.55':'')+'"><span class="carre" style="background:var(--violet)">'+icone('cloche',20)+'</span><span><span class="c-nom" style="font-size:14px">'+echapper(n.texte)+'</span><br><span class="c-dernier">'+new Date(n.date).toLocaleString('fr-FR')+'</span></span></div>'
- ).join(''):'<div class="vide">Aucune notification pour le moment.<br>Les j\'aime, cadeaux et messages arriveront ici.</div>';
+function afficherNotifications(){
+ if(!S.notifications.length){
+  document.getElementById('liste-notifications').innerHTML='<div class="vide">Aucune notification</div>';
+  return;
+ }
+ document.getElementById('liste-notifications').innerHTML=S.notifications.map(function(n){
+  return '<div class="conversation"><span class="carre" style="background:'+(n.lu?'#262626':'#7c3aed')+'">'+icone('cloche',20)+'</span>'+
+   '<div style="flex:1"><div style="font-size:14px;line-height:1.4">'+echapper(n.texte)+'</div>'+
+   '<div class="c-dernier">'+new Date(n.date).toLocaleString('fr-FR')+'</div></div></div>';
+ }).join('');
 }
 function toutLire(){
- etat.notifications.forEach(n=>n.lu=true);sauver();majPointNotif();rendreNotifications();
-}
-
-/* DIRECT */
-async function demarrerDirect(){
- aller('direct');spectateurs=0;$('direct-spectateurs').textContent='0';
- $('direct-messages').innerHTML='';
- try{
-  fluxDirect=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true});
-  $('direct-video').srcObject=fluxDirect;
- }catch(e){toast('Caméra refusée, direct sans image');}
- const noms=['danse.kivu','musique.goma','humour.rdc','voyage.kivu'];
- const phrases=['Salut le direct','On est là','Envoie des cadeaux','Blink en force','Goma représente','Belle énergie'];
- let i=0;
- intervalleDirect=setInterval(()=>{
-  spectateurs+=Math.floor(Math.random()*14)+1;
-  $('direct-spectateurs').textContent=formater(spectateurs);
-  const pseudo=noms[i%noms.length];
-  ajouterMessageDirect('@'+pseudo+' : '+phrases[Math.floor(Math.random()*phrases.length)]);
-  i++;
- },2600);
- toast('Tu es en direct sur Blink');
-}
-function ajouterMessageDirect(texte){
- const zone=$('direct-messages');
- const div=document.createElement('div');div.textContent=texte;
- zone.appendChild(div);
- while(zone.children.length>6)zone.removeChild(zone.firstChild);
-}
-function envoyerDirect(){
- const champ=$('direct-champ');const texte=champ.value.trim();
- if(!texte)return;
- ajouterMessageDirect('@'+etat.profil.pseudo+' : '+texte);
- champ.value='';
-}
-let coeursDirect=0;
-function aimerDirect(){
- coeursDirect++;
- ajouterMessageDirect('❤️ x'+coeursDirect);
-}
-function terminerDirect(){
- clearInterval(intervalleDirect);
- if(fluxDirect){fluxDirect.getTracks().forEach(t=>t.stop());fluxDirect=null;}
- notifier('Direct terminé : '+formater(spectateurs)+' spectateurs, '+formater(etat.cadeauxRecus)+' Coins de cadeaux reçus au total','cadeau');
- toast('Direct terminé. '+formater(spectateurs)+' spectateurs.');
- aller('profil');
+ S.notifications.forEach(function(n){n.lu=true;});
+ sauver();majBadgesNav();afficherNotifications();
 }
    </script><script>
-function ligneInterrupteur(cle,texte,actionApres){
- const on=etat.reglages[cle];
- return '<button class="menu-ligne" onclick="basculerReglage(\''+cle+'\',this);'+(actionApres||'')+'">'+texte
- +'<span class="interrupteur '+(on?'on':'')+'"><i></i></span></button>';
+var studio={flux:null,recorder:null,morceaux:[],blob:null,url:'',face:'environment',
+ filtre:'none',vitesse:1,dureeMax:15,texte:'',sticker:'',son:'',flash:false,minuteur:0,recEnCours:false};
+function afficherFiltres(){
+ document.getElementById('filtres').innerHTML=FILTRES.map(function(f,i){
+  return '<button class="filtre'+(i===0?' actif':'')+'" onclick="choisirFiltre('+i+',this)"><i style="background:'+f.fond+'"></i>'+f.nom+'</button>';
+ }).join('');
 }
-function ligneChoix(cle,texte,options){
- return '<label class="etiquette">'+texte+'</label><select class="champ" onchange="changerReglageTexte(\''+cle+'\',this.value)">'
- +options.map(o=>'<option '+(etat.reglages[cle]===o?'selected':'')+'>'+o+'</option>').join('')+'</select>';
+function choisirFiltre(i,bouton){
+ studio.filtre=FILTRES[i].css;
+ var f=document.querySelectorAll('.filtre');
+ for(var j=0;j<f.length;j++)f[j].classList.remove('actif');
+ bouton.classList.add('actif');
+ document.getElementById('camera').style.filter=studio.filtre;
+ document.getElementById('apercu-video').style.filter=studio.filtre;
 }
-function changerReglageTexte(cle,valeur){
- etat.reglages[cle]=valeur;sauver();toast('Réglage enregistré : '+valeur);
+function dureeStudio(sec,bouton){
+ studio.dureeMax=sec;
+ var d=document.querySelectorAll('.duree');
+ for(var i=0;i<d.length;i++)d[i].classList.remove('actif');
+ bouton.classList.add('actif');
+ toast('Durée max : '+(sec>=60?(sec/60)+' min':sec+' s'));
 }
-function appliquerApparence(){
- document.body.classList.toggle('clair',!!etat.reglages.modeClair);
+function vitesseStudio(){
+ var vitesses=[1,1.5,2,0.5];
+ var i=vitesses.indexOf(studio.vitesse);
+ studio.vitesse=vitesses[(i+1)%vitesses.length];
+ document.getElementById('vitesse-txt').textContent=studio.vitesse+'x';
+ document.getElementById('apercu-video').playbackRate=studio.vitesse;
 }
-function filtrerParametres(texte){
- texte=texte.trim().toLowerCase();
- document.querySelectorAll('#liste-parametres .menu-ligne').forEach(l=>{
-  l.style.display=l.textContent.toLowerCase().includes(texte)?'flex':'none';
+function minuteurStudio(){
+ var choix=[0,3,10];
+ var i=choix.indexOf(studio.minuteur);
+ studio.minuteur=choix[(i+1)%choix.length];
+ document.getElementById('minuteur-txt').textContent=studio.minuteur?studio.minuteur+' s':'Minuteur';
+}
+function texteStudio(){
+ var t=prompt('Texte sur la vidéo :',studio.texte);
+ if(t===null)return;
+ studio.texte=t.trim();
+ var zone=document.getElementById('studio-texte');
+ zone.textContent=studio.texte;
+ zone.style.display=studio.texte?'block':'none';
+}
+function stickerStudio(){
+ var stickers=['🔥','❤️','⭐','😂','👑','💎','🦁','🎵',''];
+ var i=stickers.indexOf(studio.sticker);
+ studio.sticker=stickers[(i+1)%stickers.length];
+ var zone=document.getElementById('studio-sticker');
+ zone.textContent=studio.sticker;
+ zone.style.display=studio.sticker?'block':'none';
+}
+function ajouterSonStudio(){
+ var sons=['Afrobeat Mix · DJ Kivu','Rumba Moderne · Fally Style','Son original · '+S.pseudo,'Amapiano Bunia · Prod Kivu'];
+ studio.son=sons[Math.floor(Math.random()*sons.length)];
+ toast('Son : '+studio.son);
+}
+function flashStudio(){
+ studio.flash=!studio.flash;
+ document.getElementById('outil-flash').style.color=studio.flash?'#ffd60a':'#fff';
+ if(studio.flux){
+  var piste=studio.flux.getVideoTracks()[0];
+  if(piste&&piste.applyConstraints)
+   piste.applyConstraints({advanced:[{torch:studio.flash}]}).catch(function(){});
+ }
+ toast(studio.flash?'Flash allumé':'Flash éteint');
+}
+function allumerCamera(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  toast('Caméra non disponible ici, importe une vidéo');return;
+ }
+ navigator.mediaDevices.getUserMedia({video:{facingMode:studio.face},audio:true})
+ .then(function(flux){
+  studio.flux=flux;
+  var cam=document.getElementById('camera');
+  cam.srcObject=flux;cam.style.display='block';cam.style.filter=studio.filtre;
+  document.getElementById('apercu-video').style.display='none';
+  document.getElementById('studio-vide').style.display='none';
+  toast('Caméra prête, touche le bouton rouge');
+ })
+ .catch(function(){toast('Autorise la caméra ou importe une vidéo');});
+}
+function retournerCamera(){
+ studio.face=studio.face==='environment'?'user':'environment';
+ if(studio.flux){studio.flux.getTracks().forEach(function(t){t.stop();});allumerCamera();}
+ else toast('Allume d abord la caméra');
+}
+function fermerStudio(){
+ if(studio.flux){studio.flux.getTracks().forEach(function(t){t.stop();});studio.flux=null;}
+ document.getElementById('camera').style.display='none';
+ aller('feed');
+}
+function boutonRec(){
+ if(studio.recEnCours){arreterRec();return;}
+ if(studio.url&&!studio.flux){aller('publier');preparerPublier();return;}
+ if(!studio.flux){allumerCamera();return;}
+ if(studio.minuteur){
+  toast('Enregistrement dans '+studio.minuteur+' s');
+  setTimeout(demarrerRec,studio.minuteur*1000);
+ }else demarrerRec();
+}
+function demarrerRec(){
+ studio.morceaux=[];
+ try{studio.recorder=new MediaRecorder(studio.flux);}
+ catch(e){toast('Enregistrement non supporté ici');return;}
+ studio.recorder.ondataavailable=function(e){if(e.data.size)studio.morceaux.push(e.data);};
+ studio.recorder.onstop=function(){
+  studio.blob=new Blob(studio.morceaux,{type:'video/webm'});
+  studio.url=URL.createObjectURL(studio.blob);
+  aller('publier');preparerPublier();
+ };
+ studio.recorder.start();
+ studio.recEnCours=true;
+ document.getElementById('btn-rec').classList.add('rec');
+ toast('Enregistrement... touche pour arrêter');
+ studio._stopAuto=setTimeout(function(){if(studio.recEnCours)arreterRec();},studio.dureeMax*1000);
+}
+function arreterRec(){
+ studio.recEnCours=false;
+ clearTimeout(studio._stopAuto);
+ document.getElementById('btn-rec').classList.remove('rec');
+ if(studio.recorder&&studio.recorder.state!=='inactive')studio.recorder.stop();
+}
+document.getElementById('import-video').addEventListener('change',function(){
+ var fichier=this.files[0];
+ if(!fichier)return;
+ studio.blob=fichier;
+ studio.url=URL.createObjectURL(fichier);
+ var apercu=document.getElementById('apercu-video');
+ apercu.src=studio.url;apercu.style.display='block';apercu.style.filter=studio.filtre;
+ apercu.playbackRate=studio.vitesse;
+ apercu.play().catch(function(){});
+ document.getElementById('camera').style.display='none';
+ document.getElementById('studio-vide').style.display='none';
+ toast('Vidéo importée, touche le bouton rouge pour publier');
+});
+   </script><script>
+function preparerPublier(){
+ var apercu=document.getElementById('publier-apercu');
+ apercu.src=studio.url;
+ apercu.style.filter=studio.filtre;
+ apercu.play().catch(function(){});
+ document.getElementById('pub-son').value=studio.son||('Son original · '+S.pseudo);
+}
+function publier(){
+ if(!studio.url){toast('Filme ou importe une vidéo d abord');aller('studio');return;}
+ var desc=document.getElementById('pub-desc').value.trim()||'Ma vidéo sur Blink #Blink';
+ var son=document.getElementById('pub-son').value.trim()||('Son original · '+S.pseudo);
+ var prive=document.getElementById('pub-conf').value==='prive';
+ function enregistrer(src){
+  S.videos.unshift({src:src,desc:desc,son:son,prive:prive,texte:studio.texte,
+   sticker:studio.sticker,filtre:studio.filtre,likes:0,partages:0,vues:0,date:Date.now()});
+  S.compteurs.publications++;
+  sauver();verifierMissions();
+  notifier('Ta vidéo est publiée');
+  toast(prive?'Vidéo privée enregistrée':'Vidéo publiée sur Blink');
+  studio.url='';studio.blob=null;studio.texte='';studio.sticker='';
+  document.getElementById('studio-texte').style.display='none';
+  document.getElementById('studio-sticker').style.display='none';
+  document.getElementById('apercu-video').style.display='none';
+  document.getElementById('studio-vide').style.display='flex';
+  construireFeed();
+  modeFeed='pourtoi';
+  aller('feed');
+ }
+ if(studio.blob&&studio.blob.size<3500000){
+  var lecteur=new FileReader();
+  lecteur.onload=function(){enregistrer(lecteur.result);};
+  lecteur.readAsDataURL(studio.blob);
+ }else{
+  enregistrer(studio.url);
+  if(studio.blob)toast('Vidéo lourde : elle reste pour cette session');
+ }
+}
+var live={flux:null,enCours:false,spectateurs:0,timer:null,chatTimer:null};
+function preparerLive(){
+ document.getElementById('live-titre').value='Live de '+S.pseudo;
+}
+function basculeLive(){
+ if(live.enCours){arreterLive();return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  demarrerLiveSansCamera();return;
+ }
+ navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true})
+ .then(function(flux){
+  live.flux=flux;
+  var v=document.getElementById('live-video');
+  v.srcObject=flux;v.style.display='block';
+  document.getElementById('live-vide').style.display='none';
+  demarrerLiveSansCamera();
+ })
+ .catch(function(){demarrerLiveSansCamera();toast('Live sans caméra');});
+}
+function demarrerLiveSansCamera(){
+ live.enCours=true;live.spectateurs=12;
+ document.getElementById('live-badge').style.display='flex';
+ document.getElementById('btn-live').textContent='Arrêter le LIVE';
+ document.getElementById('live-spectateurs').textContent=live.spectateurs;
+ ajouterChatLive('Blink','Ton live a commencé');
+ notifier('Tu es en direct sur Blink');
+ live.timer=setInterval(function(){
+  live.spectateurs+=Math.floor(Math.random()*18)-4;
+  if(live.spectateurs<3)live.spectateurs=3;
+  document.getElementById('live-spectateurs').textContent=formater(live.spectateurs);
+ },3000);
+ var noms=['@sarah.bunia','@david.goma','@grace.kin','@estelle.bukavu','@patrick.lubum'];
+ var phrases=['Salut depuis Bunia','Le live est propre','Envoie des cadeaux','Blink fort','On est là'];
+ live.chatTimer=setInterval(function(){
+  ajouterChatLive(noms[Math.floor(Math.random()*noms.length)],phrases[Math.floor(Math.random()*phrases.length)]);
+  if(Math.random()<0.25){
+   var c=CADEAUX[Math.floor(Math.random()*4)];
+   ajouterCoins(c.prix,'Cadeau reçu en live : '+c.nom);
+   ajouterChatLive(noms[Math.floor(Math.random()*noms.length)],'t a envoyé '+c.emoji+' '+c.nom);
+   toast('Cadeau reçu : +'+c.prix+' coins');
+  }
+ },4200);
+}
+function ajouterChatLive(pseudo,texte){
+ var zone=document.getElementById('live-chat');
+ var ligne=document.createElement('div');
+ ligne.innerHTML='<b>'+echapper(pseudo)+'</b> '+echapper(texte);
+ zone.appendChild(ligne);
+ while(zone.children.length>6)zone.removeChild(zone.firstChild);
+}
+function arreterLive(){
+ live.enCours=false;
+ clearInterval(live.timer);clearInterval(live.chatTimer);
+ if(live.flux){live.flux.getTracks().forEach(function(t){t.stop();});live.flux=null;}
+ document.getElementById('live-video').style.display='none';
+ document.getElementById('live-vide').style.display='flex';
+ document.getElementById('live-badge').style.display='none';
+ document.getElementById('btn-live').textContent='Commencer le LIVE';
+ toast('Live terminé, merci');
+}
+function quitterLive(){
+ if(live.enCours)arreterLive();
+ aller('feed');
+}
+   </script><script>
+function afficherMonetisation(){
+ document.getElementById('solde-coins').textContent=formater(S.coins);
+ document.getElementById('solde-dollars').textContent='≈ '+(S.coins/1000).toFixed(2).replace('.',',')+' $';
+ document.getElementById('missions').innerHTML=MISSIONS.map(function(m){
+  var faite=!!S.missionsFaites[m.id];
+  return '<div class="menu-ligne"><span class="carre" style="background:'+m.couleur+'">'+icone(m.icone,20)+'</span>'+
+   '<span class="texte-ligne">'+m.titre+'<span class="sous">+'+m.gain+' coins</span></span>'+
+   '<span style="font-weight:800;color:'+(faite?'#22c55e':'var(--gris)')+'">'+(faite?'Fait ✓':'À faire')+'</span></div>';
+ }).join('');
+ document.getElementById('historique-coins').innerHTML=S.historique.map(function(h){
+  return '<div class="menu-ligne"><span class="texte-ligne">'+echapper(h.texte)+
+   '<span class="sous">'+new Date(h.date).toLocaleDateString('fr-FR')+'</span></span>'+
+   '<b style="color:'+(h.montant>=0?'#22c55e':'#ff2e63')+'">'+(h.montant>=0?'+':'')+formater(h.montant)+'</b></div>';
+ }).join('')||'<div class="vide">Aucun mouvement</div>';
+}
+function retirer(){
+ if(S.coins<5000){
+  toast('Il faut 5 000 coins, tu as '+formater(S.coins));
+  return;
+ }
+ var montant=prompt('Combien de coins retirer ? Solde : '+S.coins,'5000');
+ if(montant===null)return;
+ montant=parseInt(montant,10);
+ if(!montant||montant<5000||montant>S.coins){toast('Montant invalide');return;}
+ var numero=prompt('Numéro Mobile Money :',S.tel||'+243 ');
+ if(!numero)return;
+ ajouterCoins(-montant,'Retrait vers '+numero);
+ notifier('Retrait de '+formater(montant)+' coins demandé');
+ toast('Retrait demandé, 24 à 72 h');
+ afficherMonetisation();
+}
+function afficherPremium(){
+ var actif=S.premium&&S.premiumJusqua>Date.now();
+ document.getElementById('premium-etat').textContent=actif
+  ?'Actif jusqu au '+new Date(S.premiumJusqua).toLocaleDateString('fr-FR'):'';
+ document.getElementById('btn-premium').textContent=actif?'Prolonger Premium':'Devenir Premium';
+ var avantages=[
+  ['badge','Badge vérifié bleu sur ton profil'],
+  ['etoile','Tes vidéos mises en avant dans Pour toi'],
+  ['interdit','Aucune publicité'],
+  ['cadeau','Cadeaux exclusifs en live'],
+  ['direct','Live prioritaire et badge Premium']
+ ];
+ document.getElementById('avantages-premium').innerHTML=avantages.map(function(a){
+  return '<div class="menu-ligne"><span class="carre" style="background:#f59e0b">'+icone(a[0]==='badge'?'etoile':a[0],20)+'</span><span class="texte-ligne">'+a[1]+'</span></div>';
+ }).join('');
+}
+function acheterPremium(){
+ if(S.coins<2000){
+  toast('Il faut 2 000 coins, recharge ton solde');
+  aller('recharge');return;
+ }
+ ajouterCoins(-2000,'Blink Premium, 1 mois');
+ S.premium=true;
+ var base=Math.max(Date.now(),S.premiumJusqua||0);
+ S.premiumJusqua=base+30*24*3600*1000;
+ sauver();
+ notifier('Blink Premium activé, badge vérifié débloqué');
+ toast('Bienvenue en Premium');
+ afficherPremium();
+}
+var packChoisi=2;
+function afficherPacks(){
+ document.getElementById('packs').innerHTML=PACKS.map(function(p,i){
+  return '<button class="cadeau" style="'+(i===packChoisi?'outline:2px solid #ff2e63':'')+'" onclick="choisirPack('+i+')"><span>🪙</span>'+formater(p.coins)+'<br><small>'+p.prix+'</small></button>';
+ }).join('');
+ if(S.tel)document.getElementById('numero-paiement').value=S.tel;
+}
+function choisirPack(i){packChoisi=i;afficherPacks();}
+function payer(){
+ var numero=document.getElementById('numero-paiement').value.trim();
+ if(numero.length<9){toast('Entre ton numéro Mobile Money');return;}
+ var operateur=document.getElementById('operateur').value;
+ var pack=PACKS[packChoisi];
+ ajouterCoins(pack.coins,'Recharge '+operateur);
+ notifier('Recharge de '+formater(pack.coins)+' coins réussie');
+ toast('+'+formater(pack.coins)+' coins reçus');
+ aller('monetisation');
+}
+   </script><script>
+function majReglages(){
+ var r=S.reglages;
+ document.body.classList.toggle('clair',!r.sombre);
+ reglerInter('inter-sombre',r.sombre);
+ reglerInter('inter-notif',r.notifications);
+ reglerInter('inter-autoplay',r.autoplay);
+ reglerInter('inter-data',r.data);
+ reglerInter('inter-prive',r.prive);
+ reglerInter('inter-commentaires',r.commentaires);
+ reglerInter('inter-duos',r.duos);
+ reglerInter('inter-telechargements',r.telechargements);
+ reglerInter('inter-messages',r.messages);
+ reglerInter('inter-2fa',r.doubleAuth);
+ reglerInter('inter-alertes',r.alertes);
+ document.getElementById('langue-actuelle').textContent=NOMS_LANGUES[r.langue]||'Français';
+ document.getElementById('session-info').textContent='Session actuelle · '+S.pseudo;
+ appliquerLangue();
+}
+function reglerInter(id,on){
+ var el=document.getElementById(id);
+ if(el)el.classList.toggle('on',!!on);
+}
+function basculerSombre(){
+ S.reglages.sombre=!S.reglages.sombre;
+ sauver();majReglages();
+ toast(S.reglages.sombre?'Mode sombre':'Mode clair');
+}
+function basculerNotif(){
+ S.reglages.notifications=!S.reglages.notifications;
+ sauver();majReglages();
+ if(S.reglages.notifications&&window.Notification&&Notification.permission==='default')
+  Notification.requestPermission();
+ toast(S.reglages.notifications?'Notifications activées':'Notifications coupées');
+}
+function basculerAutoplay(){
+ S.reglages.autoplay=!S.reglages.autoplay;
+ sauver();majReglages();
+ toast(S.reglages.autoplay?'Lecture automatique activée':'Lecture automatique coupée');
+}
+function basculerData(){
+ S.reglages.data=!S.reglages.data;
+ sauver();majReglages();
+ toast(S.reglages.data?'Économiseur de données activé':'Qualité normale');
+}
+function basculerPrive(){
+ S.reglages.prive=!S.reglages.prive;
+ sauver();majReglages();
+ toast(S.reglages.prive?'Compte privé':'Compte public');
+}
+function basculerReglage(cle){
+ S.reglages[cle]=!S.reglages[cle];
+ sauver();majReglages();
+ toast('Réglage enregistré');
+}
+function filtrerParametres(q){
+ q=(q||'').toLowerCase();
+ var lignes=document.querySelectorAll('#liste-parametres .menu-ligne');
+ lignes.forEach(function(l){
+  l.style.display=l.textContent.toLowerCase().indexOf(q)>=0?'flex':'none';
  });
 }
-function ouvrirReglage(type){
- const corps=$('reglage-corps');let titre='';
- if(type==='confidentialite'){
-  titre='Confidentialité';
-  corps.innerHTML=ligneInterrupteur('prive','Compte privé')
-  +ligneChoix('quiCommente','Qui peut commenter mes vidéos',['Tout le monde','Mes abonnés','Personne'])
-  +ligneChoix('quiMessage','Qui peut m\'envoyer des messages',['Tout le monde','Mes abonnés','Personne'])
-  +ligneChoix('quiSon','Qui peut utiliser mes sons',['Tout le monde','Mes abonnés','Personne'])
-  +ligneInterrupteur('autoriserTelechargement','Autoriser le téléchargement de mes vidéos')
-  +'<div class="section-titre" style="padding-left:0">Comptes bloqués</div>'
-  +(etat.bloques.length?etat.bloques.map(p=>'<div class="conversation"><img src="'+createurDe(p).avatar+'" alt=""><span style="flex:1">@'+echapper(p)+'</span><button class="btn gris btn-petit" onclick="debloquer(\''+p+'\')">Débloquer</button></div>').join('')
-   :'<div class="vide" style="padding:16px">Aucun compte bloqué.</div>');
- }
- if(type==='securite'){
-  titre='Sécurité';
-  corps.innerHTML='<label class="etiquette">Nouveau mot de passe</label>'
-  +'<input class="champ" id="nouveau-mdp" type="password" placeholder="Au moins 6 caractères">'
-  +'<button class="btn" style="width:100%" onclick="changerMotDePasse()">Changer le mot de passe</button>'
-  +ligneInterrupteur('doubleVerification','Vérification en deux étapes')
-  +'<div class="section-titre" style="padding-left:0">Appareils connectés</div>'
-  +'<div class="conversation"><span class="carre" style="background:#16a34a">'+icone('profil',20)+'</span><span><span class="c-nom">Ce téléphone</span><br><span class="c-dernier">Goma, RDC - maintenant</span></span></div>'
-  +'<div class="vide" style="padding:14px;text-align:left">La vraie protection du compte s\'activera avec la base de données.</div>';
- }
- if(type==='notifications'){
-  titre='Notifications';
-  corps.innerHTML=ligneInterrupteur('notifJaime','J\'aime sur mes vidéos')
-  +ligneInterrupteur('notifCommentaires','Commentaires')
-  +ligneInterrupteur('notifAbonnes','Nouveaux abonnés')
-  +ligneInterrupteur('notifCadeaux','Cadeaux et Coins')
-  +ligneInterrupteur('notifMessages','Messages');
- }
- if(type==='lecture'){
-  titre='Lecture et données';
-  corps.innerHTML=ligneInterrupteur('economiseur','Économiseur de données',"rendreFeed()")
-  +ligneInterrupteur('lectureAuto','Lecture automatique des vidéos')
-  +ligneInterrupteur('sonDefaut','Son activé par défaut',"rendreFeed()")
-  +ligneChoix('qualite','Qualité vidéo',['Auto','Élevée','Moyenne','Faible']);
- }
- if(type==='apparence'){
-  titre='Apparence';
-  corps.innerHTML=ligneInterrupteur('modeClair','Mode clair',"appliquerApparence()")
-  +'<div class="vide" style="padding:16px;text-align:left">Mode sombre par défaut, comme les grands APK. Le mode clair change toute l\'interface sauf les vidéos.</div>';
- }
- if(type==='contenu'){
-  titre='Historique et téléchargements';
-  const histo=etat.historique.map(videoParId).filter(Boolean);
-  const tele=etat.telechargements.map(videoParId).filter(Boolean);
-  corps.innerHTML='<div class="section-titre" style="padding-left:0">Vidéos regardées</div>'
-  +(histo.length?'<div class="grille">'+histo.slice(0,12).map(v=>tuileHTML(v)).join('')+'</div>':'<div class="vide" style="padding:14px">Aucun historique.</div>')
-  +'<button class="btn gris" style="width:100%;margin-top:12px" onclick="effacerHistorique()">Effacer l\'historique</button>'
-  +'<div class="section-titre" style="padding-left:0">Téléchargements</div>'
-  +(tele.length?'<div class="grille">'+tele.map(v=>tuileHTML(v)).join('')+'</div>':'<div class="vide" style="padding:14px">Aucun téléchargement.</div>');
- }
- if(type==='statistiques'){
-  titre='Statistiques créateur';
-  const miennes=toutesVideos().filter(v=>v.createur===etat.profil.pseudo);
-  const vues=miennes.reduce((s,v)=>s+(v.vues||0),0);
-  const likes=miennes.reduce((s,v)=>s+(v.likes||0),0);
-  corps.innerHTML='<div class="stats" style="justify-content:space-around">'
-  +'<div class="stat"><b>'+miennes.length+'</b><span>Vidéos</span></div>'
-  +'<div class="stat"><b>'+formater(vues)+'</b><span>Vues</span></div>'
-  +'<div class="stat"><b>'+formater(likes)+'</b><span>J\'aime</span></div>'
-  +'<div class="stat"><b>'+formater(etat.cadeauxRecus)+'</b><span>Coins cadeaux</span></div></div>'
-  +'<div class="vide" style="padding:12px;text-align:left">Publie régulièrement et utilise les sons du moment pour faire grandir ces chiffres.</div>'
-  +'<button class="btn rose" style="width:100%" onclick="aller(\'monetisation\')">Voir ma monétisation</button>';
- }
- if(type==='aide'){
-  titre='Centre d\'aide';
-  corps.innerHTML='<div class="section-titre" style="padding-left:0">Questions fréquentes</div>'
-  +'<p style="font-size:14px;line-height:1.6;padding:4px 0"><b>Comment publier ?</b><br>Appuie sur +, filme ou choisis une vidéo, puis Suivant et Publier.</p>'
-  +'<p style="font-size:14px;line-height:1.6;padding:8px 0"><b>Comment gagner des Coins ?</b><br>Reçois des cadeaux sur tes vidéos et pendant tes directs, puis retire dans Monétisation.</p>'
-  +'<p style="font-size:14px;line-height:1.6;padding:8px 0"><b>Pourquoi les autres ne voient pas mes vidéos ?</b><br>La base de données arrive, elle connectera tous les téléphones.</p>'
-  +'<label class="etiquette">Signaler un problème</label>'
-  +'<textarea class="champ" id="probleme-texte" rows="3" placeholder="Décris le problème..."></textarea>'
-  +'<button class="btn" style="width:100%" onclick="envoyerProbleme()">Envoyer</button>';
- }
- if(type==='apropos'){
-  titre='À propos de Blink';
-  corps.innerHTML='<div style="text-align:center;padding:20px 0"><div style="font-size:36px;font-weight:900;font-style:italic">Blink<span style="color:var(--violet)">.</span></div>'
-  +'<div style="color:var(--gris);font-size:13px;margin-top:6px">Version 1.0 - Créé à Goma, RDC</div></div>'
-  +'<p style="font-size:14px;line-height:1.65">Blink est l\'application de vidéos courtes des créateurs d\'Afrique. Publie, danse, chante, passe en direct et reçois des cadeaux.</p>'
-  +'<p style="font-size:14px;line-height:1.65;padding-top:12px"><b>Règles :</b> respect des autres, pas de contenu volé, pas de haine. Les vidéos signalées sont vérifiées.</p>';
- }
- $('reglage-titre').textContent=titre;
- aller('reglage');
-}
-function debloquer(pseudo){
- etat.bloques=etat.bloques.filter(p=>p!==pseudo);sauver();rendreFeed();
- ouvrirReglage('confidentialite');toast('@'+pseudo+' débloqué');
-}
-function changerMotDePasse(){
- const mdp=$('nouveau-mdp').value;
- if(mdp.length<6){toast('Mot de passe trop court, 6 caractères minimum');return;}
- etat.motDePasse=mdp;sauver();$('nouveau-mdp').value='';
- toast('Mot de passe changé');
-}
-function effacerHistorique(){
- etat.historique=[];sauver();ouvrirReglage('contenu');toast('Historique effacé');
-}
-function envoyerProbleme(){
- const texte=$('probleme-texte').value.trim();
- if(!texte){toast('Écris d\'abord le problème');return;}
- $('probleme-texte').value='';
- notifier('Problème signalé à l\'équipe Blink','commentaire');
- toast('Merci, problème envoyé à l\'équipe Blink');
-}
-
-/* MONETISATION */
-function rendreMonetisation(){
- $('solde-coins').textContent=formater(etat.coins);
- $('solde-argent').textContent='Cadeaux reçus retirables : '+formater(etat.cadeauxRecus)+' Coins';
- $('historique-argent').innerHTML=etat.historiqueArgent.length
-  ?etat.historiqueArgent.slice(0,20).map(h=>
-   '<div class="conversation" style="padding:10px 2px"><span style="flex:1"><span class="c-nom" style="font-size:14px">'+echapper(h.texte)+'</span><br><span class="c-dernier">'+new Date(h.date).toLocaleDateString('fr-FR')+'</span></span>'
-   +'<b style="color:'+(h.montant>=0?'#22c55e':'var(--rose)')+'">'+(h.montant>=0?'+':'')+formater(h.montant)+'</b></div>').join('')
-  :'<div class="vide" style="padding:14px">Aucun mouvement pour le moment.</div>';
-}
-function recharger(montant){
- if(!confirm('Recharger '+formater(montant)+' Coins ?\nLe paiement Mobile Money réel s\'activera avec la base de données.'))return;
- etat.coins+=montant;
- etat.historiqueArgent.unshift({texte:'Recharge Coins',montant:montant,date:Date.now()});
- sauver();rendreMonetisation();toast(formater(montant)+' Coins ajoutés');
-}
-function demanderRetrait(){
- const numero=$('retrait-numero').value.trim();
- const montant=parseInt($('retrait-montant').value,10);
- if(numero.length<9){toast('Entre un vrai numéro Mobile Money');return;}
- if(!montant||montant<1000){toast('Minimum de retrait : 1 000 Coins');return;}
- if(montant>etat.cadeauxRecus){toast('Pas assez de cadeaux reçus : tu as '+formater(etat.cadeauxRecus)+' Coins retirables');return;}
- etat.cadeauxRecus-=montant;
- const code='BLK-'+Math.floor(100000+Math.random()*900000);
- etat.historiqueArgent.unshift({texte:'Retrait Mobile Money '+numero+' - code '+code,montant:-montant,date:Date.now()});
- sauver();rendreMonetisation();
- $('retrait-montant').value='';
- toast('Retrait enregistré, code '+code);
- notifier('Demande de retrait '+formater(montant)+' Coins, code '+code,'cadeau');
-}
-
-/* LANGUE */
-function rendreLangues(){
- $('liste-langues').innerHTML=LANGUES.map(l=>
-  '<button class="menu-ligne" onclick="changerLangue(\''+l.code+'\')">'+l.nom
-  +(etat.reglages.langue===l.code?'<b style="margin-left:auto;color:var(--rose)">✓</b>':'')+'</button>'
- ).join('');
-}
-function changerLangue(code){
- etat.reglages.langue=code;sauver();appliquerLangue();rendreLangues();
- toast('Langue : '+LANGUES.find(l=>l.code===code).nom);
+function choisirLangue(){
+ var codes=['fr','en','sw','ln'];
+ var i=codes.indexOf(S.reglages.langue);
+ S.reglages.langue=codes[(i+1)%codes.length];
+ sauver();majReglages();
+ toast(NOMS_LANGUES[S.reglages.langue]);
 }
 function appliquerLangue(){
- const dico=TRADUCTIONS[etat.reglages.langue]||TRADUCTIONS.fr;
- document.querySelectorAll('[data-i18n]').forEach(el=>{
-  const cle=el.dataset.i18n;if(dico[cle])el.textContent=dico[cle];
+ var dico=LANGUES[S.reglages.langue]||LANGUES.fr;
+ document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var cle=el.getAttribute('data-i18n');
+  if(dico[cle])el.textContent=dico[cle];
  });
- const langue=LANGUES.find(l=>l.code===etat.reglages.langue);
- if(langue)$('langue-actuelle').textContent=langue.nom;
 }
-
-/* CONNEXION */
-function ouvrirConnexion(){
- $('connexion-id').value=etat.profil.email||etat.profil.pseudo;
- aller('connexion');
+function afficherBloques(){
+ var liste=Object.keys(S.bloques);
+ document.getElementById('liste-bloques').innerHTML=liste.map(function(p){
+  return '<div class="conversation">'+avatarHTML(p)+
+   '<div style="flex:1"><div class="c-nom">'+echapper(p)+'</div></div>'+
+   '<button class="btn gris btn-petit" onclick="debloquer(\''+p+'\')">Débloquer</button></div>';
+ }).join('')||'<div class="vide">Aucun compte bloqué</div>';
 }
-function seConnecter(){
- const id=$('connexion-id').value.trim();const mdp=$('connexion-mdp').value;
- if(!id||mdp.length<6){toast('Entre ton identifiant et un mot de passe de 6 caractères minimum');return;}
- if(etat.motDePasse&&mdp!==etat.motDePasse){toast('Mot de passe incorrect');return;}
- etat.connecte=true;etat.profil.email=id;sauver();
- aller('profil');toast('Bienvenue @'+etat.profil.pseudo);
+function debloquer(pseudo){
+ delete S.bloques[pseudo];
+ sauver();afficherBloques();construireFeed();
+ toast(pseudo+' débloqué');
 }
-function creerCompte(){
- const id=$('connexion-id').value.trim();const mdp=$('connexion-mdp').value;
- if(!id||mdp.length<6){toast('Entre un e-mail ou pseudo et un mot de passe de 6 caractères minimum');return;}
- etat.profil.email=id;etat.motDePasse=mdp;etat.connecte=true;sauver();
- aller('profil');toast('Compte Blink créé, bienvenue');
+function afficherAide(){
+ document.getElementById('liste-aide').innerHTML=AIDE.map(function(a,i){
+  return '<button class="menu-ligne" onclick="reponseAide('+i+')"><span class="carre" style="background:#2563eb">'+icone('aide',20)+'</span><span class="texte-ligne">'+a.q+'</span><span class="fleche">›</span></button>';
+ }).join('');
 }
-function seDeconnecter(){
- if(!confirm('Se déconnecter de Blink ?'))return;
- etat.connecte=false;sauver();pauseToutesVideos();ouvrirConnexion();
+function reponseAide(i){alert(AIDE[i].q+'\n\n'+AIDE[i].r);}
+function signalerProbleme(){
+ var t=prompt('Décris le problème :');
+ if(t){toast('Merci, problème signalé');notifier('Signalement envoyé');}
+}
+function remplirCompte(){
+ document.getElementById('compte-email').value=S.email;
+ document.getElementById('compte-tel').value=S.tel;
+ document.getElementById('compte-mdp').value='';
+}
+function sauverCompte(){
+ S.email=document.getElementById('compte-email').value.trim();
+ S.tel=document.getElementById('compte-tel').value.trim();
+ var mdp=document.getElementById('compte-mdp').value;
+ if(mdp){
+  if(mdp.length<6){toast('Mot de passe trop court');return;}
+  S.mdp=mdp;
+ }
+ sauver();toast('Compte enregistré');
+ aller('parametres');
+}
+   </script><script>
+function ongletAuth(onglet){
+ document.getElementById('auth-connexion').classList.toggle('actif',onglet==='connexion');
+ document.getElementById('auth-inscription').classList.toggle('actif',onglet==='inscription');
+ document.getElementById('form-connexion').style.display=onglet==='connexion'?'block':'none';
+ document.getElementById('form-inscription').style.display=onglet==='inscription'?'block':'none';
+}
+function normaliserPseudo(p){
+ p=(p||'').trim().toLowerCase().replace(/\s+/g,'.');
+ if(p&&p.charAt(0)!=='@')p='@'+p;
+ return p;
+}
+function inscrire(){
+ var pseudo=normaliserPseudo(document.getElementById('ins-pseudo').value);
+ var contact=document.getElementById('ins-contact').value.trim();
+ var mdp=document.getElementById('ins-mdp').value;
+ if(pseudo.length<3){toast('Choisis un pseudo');return;}
+ if(mdp.length<6){toast('Mot de passe : 6 caractères minimum');return;}
+ S.pseudo=pseudo;
+ S.mdp=mdp;
+ if(contact.indexOf('@')>0&&contact.indexOf('.')>0)S.email=contact;
+ else S.tel=contact;
+ S.connecte=true;S.invite=false;
+ S.fondateur=(pseudo==='@exauce.maleme');
+ if(S.fondateur){
+  S.bio='Fondateur de Blink\nBunia, RDC';
+  S.premium=true;
+  S.premiumJusqua=Date.now()+365*24*3600*1000;
+ }
+ sauver();majNavAvatar();construireFeed();
+ notifier('Bienvenue sur Blink, '+pseudo);
+ toast(S.fondateur?'Bienvenue Fondateur':'Compte créé, bienvenue');
+ aller('feed');
+}
+function connecter(){
+ var pseudo=normaliserPseudo(document.getElementById('con-pseudo').value);
+ var mdp=document.getElementById('con-mdp').value;
+ if(pseudo.length<3){toast('Entre ton pseudo');return;}
+ if(S.mdp&&pseudo===S.pseudo&&mdp!==S.mdp){toast('Mot de passe incorrect');return;}
+ S.pseudo=pseudo;
+ if(mdp)S.mdp=mdp;
+ S.connecte=true;S.invite=false;
+ S.fondateur=(pseudo==='@exauce.maleme');
+ if(S.fondateur&&!S.premium){
+  S.premium=true;
+  S.premiumJusqua=Date.now()+365*24*3600*1000;
+ }
+ sauver();majNavAvatar();construireFeed();
+ toast(S.fondateur?'Bienvenue Fondateur':'Bon retour '+pseudo);
+ aller('feed');
+}
+function entrerInvite(){
+ S.connecte=true;S.invite=true;
+ if(!S.pseudo)S.pseudo='@invite';
+ sauver();majNavAvatar();construireFeed();
+ aller('feed');
+}
+function deconnecter(){
+ if(!confirm('Se déconnecter ?'))return;
+ S.connecte=false;
+ sauver();
+ aller('auth');
 }
 function supprimerCompte(){
- if(!confirm('Supprimer ton compte et toutes tes données Blink de ce téléphone ?'))return;
- if(!confirm('Dernière confirmation : tout sera effacé. Continuer ?'))return;
- localStorage.removeItem('blink_v4');
- location.reload();
+ if(!confirm('Supprimer ton compte et toutes tes données ?'))return;
+ if(!confirm('Dernière confirmation, c est définitif.'))return;
+ localStorage.removeItem('blink_v1');
+ S=etatDefaut();
+ sauver();majNavAvatar();construireFeed();
+ toast('Compte supprimé');
+ aller('auth');
 }
-    </script><script>
-appliquerApparence();
-appliquerLangue();
-rendreFeed();
-rendreDecouvrir();
-rendreProfil();
-conversationsParDefaut();
-majPointNotif();
-preparerStudio();
-if(!etat.connecte){ouvrirConnexion();}
-else{
- const hash=location.hash.match(/video-([\w-]+)/);
- if(hash&&videoParId(hash[1]))regarderVideo(hash[1]);
+function demarrer(){
+ afficherFiltres();
+ majReglages();
+ majNavAvatar();
+ construireFeed();
+ majBadgesNav();
+ verifierMissions();
+ if(S.connecte)aller('feed');
+ else aller('auth');
 }
+demarrer();
 </script>
 </body>
 </html>
